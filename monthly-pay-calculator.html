@@ -24,7 +24,91 @@
         crossorigin="anonymous"></script>
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="css/style.css?v=20261202c">
+    <link rel="stylesheet" href="css/style.css?v=20261202d">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Monthly Pay Calculator",
+    "url": "https://abi-1-1.github.io/monthly-pay-calculator.html",
+    "description": "Convert hourly, weekly, biweekly, or yearly pay into monthly income before and after 2026 federal and state taxes.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "dateModified": "2026-12-02",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Work Pay Calculator",
+        "url": "https://abi-1-1.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://abi-1-1.github.io/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Monthly Pay Calculator",
+            "item": "https://abi-1-1.github.io/monthly-pay-calculator.html"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How much is $20 an hour a month?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At 40 hours a week, $20 an hour is $3,466.67 a month before taxes. A single filer in a state with no income tax keeps about $2,967 a month after 2026 federal tax, Social Security, and Medicare."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I calculate monthly income from biweekly pay?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Multiply your biweekly paycheck by 26 and divide by 12. A $2,000 biweekly check is $4,333.33 a month on average."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How much is $60,000 a year per month?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "$60,000 a year is $5,000 a month before taxes. After 2026 taxes a single filer keeps about $4,199 a month in Texas or $4,062 in California."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Should I budget with gross or take-home pay?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Budget with take-home pay, the amount that actually reaches your account. Then use the Budget Calculator to split it into needs, wants, and savings."
+            }
+        }
+    ]
+}
+    </script>
 </head>
 <body>
 
@@ -49,7 +133,7 @@
                     </div>
                 </div>
 
-                                <div class="dropdown">
+                <div class="dropdown">
                     <a href="#" class="dropdown-toggle">Guides ▾</a>
                     <div class="dropdown-menu">
                         <a href="how-to-compare-job-offers.html">How to Compare Job Offers</a>
@@ -63,108 +147,73 @@
     </header>
 
     <main>
-        <section class="hero hero-large">
+        <section class="hero hero-compact">
             <div class="container">
-                <div class="hero-box hero-grid">
-                    <div class="hero-text">
-                        <span class="hero-badge">Free Monthly Income Tool</span>
-                        <h1>Monthly Pay Calculator</h1>
-                        <p>
-                            Estimate your monthly income in seconds using salary, hourly pay, or weekly earnings.
-                            This free Monthly Pay Calculator helps you understand how much you may earn each month
-                            for budgeting, bill planning, savings goals, and comparing income options in the USA.
-                        </p>
-
-                        <div class="hero-actions">
-                            <a class="main-button" href="#calculator">Use the Calculator</a>
-                            <a class="secondary-button" href="budget-calculator.html">Plan Your Budget</a>
-                        </div>
-
-                        <div class="hero-points">
-                            <div class="hero-point">Estimate monthly income fast</div>
-                            <div class="hero-point">Works with salary, hourly, or weekly pay</div>
-                            <div class="hero-point">Useful for budgeting and planning</div>
-                        </div>
-                    </div>
-
-                    <div class="hero-side-card">
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">What it does</div>
-                            <div class="mini-stat-title">Convert income to monthly pay</div>
-                            <p>Estimate monthly earnings from annual salary, hourly work, or weekly pay.</p>
-                        </div>
-
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">Helpful for</div>
-                            <div class="mini-stat-title">Bills and budgeting</div>
-                            <p>Understand monthly income to plan rent, savings, debt payments, and daily spending.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="calculator-section" id="calculator">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Calculate Monthly Pay</h2>
-                    <p>Choose income type and enter your values to estimate monthly earnings.</p>
+                <div class="hero-head">
+                    <span class="hero-badge">2026 taxes · All 50 states</span>
+                    <h1>Monthly Pay Calculator</h1>
+                    <p>Turn hourly pay, a weekly or biweekly paycheck, or a yearly salary into monthly income, before and after taxes.</p>
                 </div>
 
-                <div class="calculator-card">
-                    <div class="calculator-grid">
+                <div class="calculator-card" id="calculator">
+                    <div class="calculator-grid calc-grid-wide">
                         <div class="calculator-form">
-                            <div class="form-group">
-                                <label for="incomeType">Income Type</label>
-                                <select id="incomeType">
-                                    <option value="salary">Annual Salary</option>
-                                    <option value="hourly">Hourly Pay</option>
-                                    <option value="weekly">Weekly Pay</option>
-                                </select>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="mpAmount">Your pay ($)</label>
+                                    <input type="number" id="mpAmount" inputmode="decimal" min="0" step="any" value="20">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mpBasis">Pay is</label>
+                                    <select id="mpBasis">
+                                        <option value="hourly" selected>Per hour</option>
+                                        <option value="weekly">Per week</option>
+                                        <option value="biweekly">Every 2 weeks</option>
+                                        <option value="semimonthly">Twice a month</option>
+                                        <option value="yearly">Per year</option>
+                                    </select>
+                                </div>
                             </div>
-
-                            <div class="form-group">
-                                <label for="amount">Amount</label>
-                                <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01">
+                            <div class="form-group" id="mpHoursGroup">
+                                <label for="mpHours">Hours per week</label>
+                                <input type="number" id="mpHours" inputmode="decimal" min="0" max="168" step="0.5" value="40">
                             </div>
-
-                            <div class="form-group">
-                                <label for="hoursPerWeek">Hours per Week (for hourly pay)</label>
-                                <input type="number" id="hoursPerWeek" placeholder="Enter hours per week if using hourly pay" min="0" step="0.01">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="mpState">State <span class="label-hint">(for after-tax pay)</span></label>
+                                    <select id="mpState"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mpStatus">Filing status</label>
+                                    <select id="mpStatus">
+                                        <option value="single" selected>Single</option>
+                                        <option value="married">Married filing jointly</option>
+                                        <option value="hoh">Head of household</option>
+                                    </select>
+                                </div>
                             </div>
-
-                            <div class="form-group">
-                                <label for="monthlyTaxRate">Tax Rate (%)</label>
-                                <input type="number" id="monthlyTaxRate" placeholder="Optional tax rate" min="0" max="100" step="0.01">
-                            </div>
-
-                            <button class="main-button calc-button">Calculate Monthly Pay</button>
+                            <p class="result-note updated-line">Reviewed December 2, 2026 · <a href="methodology.html">How we calculate</a></p>
+                            <a class="ts-sticky-total" href="#mpResults" aria-hidden="true" tabindex="-1">
+                                <span>Monthly</span>
+                                <strong id="mpSticky">$3,466.67</strong>
+                                <strong id="mpStickyNet"></strong>
+                            </a>
                         </div>
 
-                        <div class="calculator-result">
+                        <div class="calculator-result" id="mpResults" aria-live="polite">
                             <div class="result-box">
-                                <div class="result-label">Estimated Monthly Pay</div>
-                                <div class="result-value" id="monthlyPayResult">$0.00</div>
-                                <p id="monthlyResultDescription">
-                                    Your estimated monthly income will appear here.
-                                </p>
+                                <div class="result-label">Monthly pay (before tax)</div>
+                                <div class="result-value" id="monthlyPayResult">$3,466.67</div>
+                                <p id="mpSummary">$20.00 × 40 h × 52 weeks ÷ 12, before tax</p>
                             </div>
-
                             <div class="result-details">
-                                <div class="detail-row">
-                                    <span>Gross Monthly Pay</span>
-                                    <strong id="monthlyGrossDisplay">$0.00</strong>
-                                </div>
-                                <div class="detail-row">
-                                    <span>Estimated Taxes</span>
-                                    <strong id="monthlyTaxDisplay">$0.00</strong>
-                                </div>
-                                <div class="detail-row">
-                                    <span>Net Monthly Pay</span>
-                                    <strong id="monthlyNetDisplay">$0.00</strong>
-                                </div>
+                                <div class="detail-row"><span id="mpTaxLabel">Taxes (federal, FICA, state)</span><strong id="mpTaxes">—</strong></div>
+                                <div class="detail-row detail-row-total"><span>Monthly take-home pay</span><strong id="mpNet">—</strong></div>
+                                <div class="detail-row"><span>Yearly (gross)</span><strong id="mpYearly">$41,600</strong></div>
+                                <div class="detail-row"><span>Every 2 weeks (gross)</span><strong id="mpBiweekly">$1,600.00</strong></div>
+                                <div class="detail-row"><span>Weekly (gross)</span><strong id="mpWeekly">$800.00</strong></div>
                             </div>
+                            <a class="secondary-button small-button result-link" href="budget-calculator.html">Plan a budget with this income →</a>
                         </div>
                     </div>
                 </div>
@@ -174,45 +223,38 @@
         <section class="info-section">
             <div class="container">
                 <div class="info-box">
-                    <h2>What Is Monthly Pay?</h2>
-                    <p>
-                        Monthly pay is the amount of money you earn in one month from salary, hourly work,
-                        or weekly income. It is one of the most useful ways to understand income because
-                        most major expenses such as rent, bills, loan payments, groceries, and savings goals
-                        are usually planned on a monthly basis.
-                    </p>
-                    <p>
-                        This calculator helps estimate monthly pay from several income types, giving you a clearer
-                        picture of how much money may come in each month before tax and after a simple tax estimate.
-                    </p>
+                    <h2>Why a Month Is Not Just 4 Weeks</h2>
+                    <p>A year has 52 weeks, so an average month has 52 ÷ 12 = <strong>4.33 weeks</strong>. Multiplying weekly pay by 4 undercounts your income by about 8%. The right way is weekly pay × 52 ÷ 12.</p>
+                    <p>The same applies to biweekly pay: 26 paychecks a year means two months each year have three paychecks. Your average monthly income is biweekly pay × 26 ÷ 12, not × 2.</p>
                 </div>
             </div>
         </section>
 
-        <section class="info-section alt-section">
+        <section class="info-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>How to Use This Monthly Pay Calculator</h2>
-                    <p>Use the calculator in three simple steps.</p>
+                    <h2>Monthly Income by Hourly Wage</h2>
+                    <p>Full time, 40 hours a week, before taxes.</p>
                 </div>
-
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <h3>Select your income type</h3>
-                        <p>Choose whether you want to calculate monthly pay from annual salary, hourly pay, or weekly income.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <h3>Enter your income details</h3>
-                        <p>Add the amount and, if needed, your weekly work hours and optional tax rate.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">3</div>
-                        <h3>View monthly income results</h3>
-                        <p>See estimated gross monthly pay, taxes, and net monthly income in one place.</p>
+                <div class="info-box">
+                    <div class="table-wrap">
+                        <table class="data-table ot-table">
+                            <thead><tr><th>Hourly</th><th>Monthly</th><th>Yearly</th></tr></thead>
+                            <tbody>
+                                <tr><td>$12.00</td><td>$2,080.00</td><td>$24,960</td></tr>
+                                <tr><td>$15.00</td><td>$2,600.00</td><td>$31,200</td></tr>
+                                <tr><td>$17.00</td><td>$2,946.67</td><td>$35,360</td></tr>
+                                <tr><td>$18.00</td><td>$3,120.00</td><td>$37,440</td></tr>
+                                <tr><td>$20.00</td><td>$3,466.67</td><td>$41,600</td></tr>
+                                <tr><td>$22.00</td><td>$3,813.33</td><td>$45,760</td></tr>
+                                <tr><td>$25.00</td><td>$4,333.33</td><td>$52,000</td></tr>
+                                <tr><td>$28.00</td><td>$4,853.33</td><td>$58,240</td></tr>
+                                <tr><td>$30.00</td><td>$5,200.00</td><td>$62,400</td></tr>
+                                <tr><td>$35.00</td><td>$6,066.67</td><td>$72,800</td></tr>
+                                <tr><td>$40.00</td><td>$6,933.33</td><td>$83,200</td></tr>
+                                <tr><td>$50.00</td><td>$8,666.67</td><td>$104,000</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -221,15 +263,14 @@
         <section class="formula-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>Monthly Pay Formulas</h2>
-                    <p>This calculator uses simple monthly income formulas.</p>
+                    <h2>Formulas</h2>
+                    <p>These are the exact formulas the calculator uses.</p>
                 </div>
-
                 <div class="formula-card">
-                    <div class="formula-line">Monthly Pay = Annual Salary ÷ 12</div>
-                    <div class="formula-line">Monthly Pay = Weekly Pay × 52 ÷ 12</div>
-                    <div class="formula-line">Monthly Pay = Hourly Pay × Hours per Week × 52 ÷ 12</div>
-                    <div class="formula-line">Net Monthly Pay = Gross Monthly Pay − Estimated Taxes</div>
+                    <div class="formula-line">Monthly from hourly = Hourly pay × Hours per week × 52 ÷ 12</div>
+                    <div class="formula-line">Monthly from weekly = Weekly pay × 52 ÷ 12</div>
+                    <div class="formula-line">Monthly from biweekly = Biweekly pay × 26 ÷ 12</div>
+                    <div class="formula-line">Monthly from salary = Yearly salary ÷ 12</div>
                 </div>
             </div>
         </section>
@@ -237,65 +278,25 @@
         <section class="examples-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>Examples of Monthly Pay</h2>
-                    <p>Here are a few common examples of monthly income estimates.</p>
+                    <h2>Monthly Pay Examples</h2>
+                    <p>2026 taxes for a single filer, no other deductions.</p>
                 </div>
-
                 <div class="examples-grid">
                     <div class="example-card">
-                        <h3>Annual Salary Example</h3>
-                        <p><strong>Annual salary:</strong> $60,000</p>
-                        <p><strong>Gross monthly pay:</strong> $5,000</p>
-                        <p><strong>Tax rate:</strong> 12%</p>
-                        <p><strong>Net monthly pay:</strong> $4,400</p>
+                        <h3>$20 an hour, full time</h3>
+                        <p><strong>Monthly gross:</strong> $3,466.67</p>
+                        <p><strong>Take-home in Texas:</strong> $2,967.13</p>
                     </div>
-
                     <div class="example-card">
-                        <h3>Hourly Pay Example</h3>
-                        <p><strong>Hourly pay:</strong> $20</p>
-                        <p><strong>Hours per week:</strong> 40</p>
-                        <p><strong>Gross monthly pay:</strong> about $3,466.67</p>
-                        <p><strong>Tax rate:</strong> 10%</p>
-                        <p><strong>Net monthly pay:</strong> about $3,120.00</p>
+                        <h3>$60,000 salary</h3>
+                        <p><strong>Monthly gross:</strong> $5,000</p>
+                        <p><strong>Take-home in Texas:</strong> $4,199.17</p>
+                        <p><strong>Take-home in California:</strong> $4,061.71</p>
                     </div>
-
                     <div class="example-card">
-                        <h3>Weekly Pay Example</h3>
-                        <p><strong>Weekly pay:</strong> $900</p>
-                        <p><strong>Gross monthly pay:</strong> $3,900</p>
-                        <p><strong>Tax rate:</strong> 8%</p>
-                        <p><strong>Net monthly pay:</strong> $3,588</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="use-cases-section">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Why Use a Monthly Pay Calculator?</h2>
-                    <p>This tool is useful for common income, paycheck, and budgeting questions.</p>
-                </div>
-
-                <div class="use-cases-grid">
-                    <div class="use-case-card">
-                        <h3>Build a monthly budget</h3>
-                        <p>Estimate monthly income to better plan rent, food, transportation, and savings goals.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Compare job offers</h3>
-                        <p>See how different salary or hourly pay options affect the amount you earn each month.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Understand your paycheck</h3>
-                        <p>Convert yearly, weekly, or hourly earnings into a clearer monthly view of income.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Plan financial goals</h3>
-                        <p>Use monthly income estimates when deciding how much you can save, invest, or spend.</p>
+                        <h3>$2,000 every 2 weeks</h3>
+                        <p><strong>Yearly:</strong> $2,000 × 26 = $52,000</p>
+                        <p><strong>Monthly gross:</strong> $4,333.33</p>
                     </div>
                 </div>
             </div>
@@ -304,51 +305,22 @@
         <section class="faq-section">
             <div class="container">
                 <h2>Monthly Pay Calculator FAQ</h2>
-
                 <div class="faq-list">
                     <div class="faq-item">
-                        <h3>How do I calculate monthly income?</h3>
-                        <p>
-                            Monthly income can be estimated by dividing annual salary by 12, converting weekly pay
-                            using 52 weeks per year, or converting hourly pay using weekly hours.
-                        </p>
+                        <h3>How much is $20 an hour a month?</h3>
+                        <p>At 40 hours a week, $20 an hour is $3,466.67 a month before taxes. A single filer in a state with no income tax keeps about $2,967 a month after 2026 federal tax, Social Security, and Medicare.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>How much is $50,000 per year monthly?</h3>
-                        <p>
-                            $50,000 per year is about $4,166.67 per month before taxes.
-                        </p>
+                        <h3>How do I calculate monthly income from biweekly pay?</h3>
+                        <p>Multiply your biweekly paycheck by 26 and divide by 12. A $2,000 biweekly check is $4,333.33 a month on average.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>Can I use this calculator for hourly work?</h3>
-                        <p>
-                            Yes. Enter hourly pay and hours worked per week to estimate monthly income from hourly wages.
-                        </p>
+                        <h3>How much is $60,000 a year per month?</h3>
+                        <p>$60,000 a year is $5,000 a month before taxes. After 2026 taxes a single filer keeps about $4,199 a month in Texas or $4,062 in California.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>Can I calculate monthly pay after tax?</h3>
-                        <p>
-                            Yes. This page includes an optional tax rate field so you can get a simple net monthly pay estimate.
-                        </p>
-                    </div>
-
-                    <div class="faq-item">
-                        <h3>Is this calculator exact?</h3>
-                        <p>
-                            No. It gives a simplified estimate. Actual income, deductions, and taxes may vary by employer,
-                            state, schedule, and benefits.
-                        </p>
-                    </div>
-
-                    <div class="faq-item">
-                        <h3>Why is monthly income important?</h3>
-                        <p>
-                            Monthly income is useful because many major financial decisions, bills, and savings goals
-                            are based on monthly cash flow.
-                        </p>
+                        <h3>Should I budget with gross or take-home pay?</h3>
+                        <p>Budget with take-home pay, the amount that actually reaches your account. Then use the <a href="budget-calculator.html">Budget Calculator</a> to split it into needs, wants, and savings.</p>
                     </div>
                 </div>
             </div>
@@ -358,32 +330,23 @@
             <div class="container">
                 <div class="section-heading">
                     <h2>Related Calculators</h2>
-                    <p>Use these tools to estimate salary, paycheck, and budget details more clearly.</p>
+                    <p>Use your monthly income to plan ahead.</p>
                 </div>
-
                 <div class="cards cards-better">
-                    <a class="card card-link" href="weekly-pay-calculator.html">
-                        <span class="card-tag">Paycheck</span>
-                        <h3>Weekly Pay Calculator</h3>
-                        <p>Estimate weekly earnings before tax and after tax.</p>
-                    </a>
-
-                    <a class="card card-link" href="salary-to-hourly.html">
-                        <span class="card-tag">Convert</span>
-                        <h3>Salary to Hourly Calculator</h3>
-                        <p>Convert annual salary into an estimated hourly wage.</p>
-                    </a>
-
-                    <a class="card card-link" href="take-home-pay-calculator.html">
-                        <span class="card-tag">Net Pay</span>
-                        <h3>Take-Home Pay Calculator</h3>
-                        <p>Estimate net pay after taxes using gross income and tax rate.</p>
-                    </a>
-
                     <a class="card card-link" href="budget-calculator.html">
                         <span class="card-tag">Budget</span>
                         <h3>Budget Calculator</h3>
-                        <p>Plan expenses and savings using your estimated monthly income.</p>
+                        <p>Split your monthly income with the 50/30/20 rule.</p>
+                    </a>
+                    <a class="card card-link" href="take-home-pay-calculator.html">
+                        <span class="card-tag">Net Pay</span>
+                        <h3>Take-Home Pay Calculator</h3>
+                        <p>Full 2026 paycheck with 401(k) and insurance.</p>
+                    </a>
+                    <a class="card card-link" href="hourly-to-salary.html">
+                        <span class="card-tag">Convert</span>
+                        <h3>Hourly to Salary Calculator</h3>
+                        <p>See your hourly wage as yearly pay.</p>
                     </a>
                 </div>
             </div>
@@ -431,5 +394,8 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261202c"></script>
+    <script src="js/tax-data-2026.js?v=20261202d"></script>
+    <script src="js/take-home.js?v=20261202d"></script>
+    <script src="js/pay-tools.js?v=20261202d"></script>
+</body>
 </html>

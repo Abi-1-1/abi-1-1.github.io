@@ -2259,3 +2259,29 @@ main section {
         font-size: 0.7rem;
     }
 }
+
+/* Sticky totals: keep on one line on narrow phones */
+.ts-sticky-total strong {
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .ts-sticky-total {
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    .ts-sticky-total strong {
+        font-size: 1rem;
+    }
+
+    .ts-sticky-total strong:last-child:not(:nth-child(2)) {
+        font-size: 0.86rem;
+        font-weight: 700;
+    }
+
+    .ot-table th:nth-child(4),
+    .ot-table td:nth-child(4) {
+        display: none;
+    }
+}

@@ -24,7 +24,99 @@
         crossorigin="anonymous"></script>
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="css/style.css?v=20261202c">
+    <link rel="stylesheet" href="css/style.css?v=20261202d">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Overtime Calculator",
+    "url": "https://abi-1-1.github.io/overtime-calculator.html",
+    "description": "Calculate overtime pay at time and a half or double time, with regular pay, total weekly pay, and effective hourly rate.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "dateModified": "2026-12-02",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Work Pay Calculator",
+        "url": "https://abi-1-1.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://abi-1-1.github.io/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Overtime Calculator",
+            "item": "https://abi-1-1.github.io/overtime-calculator.html"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How do I calculate time and a half?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Multiply your hourly rate by 1.5. At $20 an hour, time and a half is $30 an hour. Then multiply by your overtime hours: 10 hours × $30 = $300."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What is double time pay?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Double time is twice your regular rate. At $20 an hour, double time is $40 an hour. Federal law does not require double time, but California requires it for hours over 12 in a day, and some employers and union contracts pay it for holidays."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "When does overtime start?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Under federal law, overtime starts after 40 hours in a workweek for non-exempt employees. A few states, including California, also require overtime after 8 hours in a single day."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is overtime taxed more?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Overtime is taxed at the same rates as regular pay, but a large paycheck can be withheld at a higher rate, which usually evens out when you file. For 2025 through 2028, eligible workers can deduct some qualified overtime pay on their federal return."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Do salaried employees get overtime?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Salaried employees earning less than $684 a week ($35,568 a year) are generally entitled to overtime. Above that, it depends on whether your job duties make you exempt."
+            }
+        }
+    ]
+}
+    </script>
 </head>
 <body>
 
@@ -49,7 +141,7 @@
                     </div>
                 </div>
 
-                                <div class="dropdown">
+                <div class="dropdown">
                     <a href="#" class="dropdown-toggle">Guides ▾</a>
                     <div class="dropdown-menu">
                         <a href="how-to-compare-job-offers.html">How to Compare Job Offers</a>
@@ -63,104 +155,76 @@
     </header>
 
     <main>
-        <section class="hero hero-large">
+        <section class="hero hero-compact">
             <div class="container">
-                <div class="hero-box hero-grid">
-                    <div class="hero-text">
-                        <span class="hero-badge">Free Overtime Tool</span>
-                        <h1>Overtime Pay Calculator</h1>
-                        <p>
-                            Estimate your overtime earnings quickly using hourly pay, overtime hours, and a multiplier
-                            such as time-and-a-half (1.5x) or double time (2x). This free Overtime Pay Calculator helps
-                            you understand how much extra money you may earn from working beyond regular hours.
-                        </p>
-
-                        <div class="hero-actions">
-                            <a class="main-button" href="#calculator">Use the Calculator</a>
-                            <a class="secondary-button" href="weekly-pay-calculator.html">Check Weekly Pay</a>
-                        </div>
-
-                        <div class="hero-points">
-                            <div class="hero-point">Calculate overtime earnings fast</div>
-                            <div class="hero-point">Supports 1.5x and 2x rates</div>
-                            <div class="hero-point">Useful for paycheck planning</div>
-                        </div>
-                    </div>
-
-                    <div class="hero-side-card">
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">What it does</div>
-                            <div class="mini-stat-title">Estimate overtime pay</div>
-                            <p>Calculate additional earnings from overtime work hours using your pay rate and multiplier.</p>
-                        </div>
-
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">Helpful for</div>
-                            <div class="mini-stat-title">Tracking extra income</div>
-                            <p>See how overtime can increase your paycheck and total weekly or monthly income.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="calculator-section" id="calculator">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Calculate Overtime Pay</h2>
-                    <p>Enter your hourly rate, overtime hours, and overtime multiplier.</p>
+                <div class="hero-head">
+                    <span class="hero-badge">Free · Instant · FLSA rules</span>
+                    <h1>Overtime Calculator</h1>
+                    <p>Find your overtime rate and how much extra you earn for hours over 40. Works for time and a half, double time, or both in the same week.</p>
                 </div>
 
-                <div class="calculator-card">
-                    <div class="calculator-grid">
+                <div class="calculator-card" id="calculator">
+                    <div class="calculator-grid calc-grid-wide">
                         <div class="calculator-form">
                             <div class="form-group">
-                                <label for="hourlyRate">Hourly Pay</label>
-                                <input type="number" id="hourlyRate" placeholder="Enter hourly pay" min="0" step="0.01">
+                                <label for="otRate">Regular hourly pay ($)</label>
+                                <input type="number" id="otRate" inputmode="decimal" min="0" step="0.01" value="20">
                             </div>
-
-                            <div class="form-group">
-                                <label for="overtimeHours">Overtime Hours</label>
-                                <input type="number" id="overtimeHours" placeholder="Enter overtime hours" min="0" step="0.01">
+                            <div class="quick-picks" aria-label="Common values">
+                                <span class="quick-picks-label">Try:</span>
+                                <button type="button" class="chip" data-value="15">$15</button>
+                                <button type="button" class="chip" data-value="18">$18</button>
+                                <button type="button" class="chip" data-value="20">$20</button>
+                                <button type="button" class="chip" data-value="25">$25</button>
+                                <button type="button" class="chip" data-value="30">$30</button>
                             </div>
-
-                            <div class="form-group">
-                                <label for="multiplier">Overtime Multiplier</label>
-                                <select id="multiplier">
-                                    <option value="1.5">1.5x (Time and a Half)</option>
-                                    <option value="2">2x (Double Time)</option>
-                                    <option value="2.5">2.5x</option>
-                                    <option value="3">3x</option>
-                                </select>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="otRegular">Regular hours</label>
+                                    <input type="number" id="otRegular" inputmode="decimal" min="0" step="0.5" value="40">
+                                </div>
+                                <div class="form-group">
+                                    <label for="otHours">Overtime hours</label>
+                                    <input type="number" id="otHours" inputmode="decimal" min="0" step="0.5" value="10">
+                                </div>
                             </div>
-
-                            <button class="main-button calc-button">Calculate Overtime Pay</button>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="otMultiplier">Overtime rate</label>
+                                    <select id="otMultiplier">
+                                        <option value="1.5" selected>Time and a half (1.5×)</option>
+                                        <option value="2">Double time (2×)</option>
+                                        <option value="1.25">1.25×</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="otDouble">Double-time hours <span class="label-hint">(optional)</span></label>
+                                    <input type="number" id="otDouble" inputmode="decimal" min="0" step="0.5" placeholder="0">
+                                </div>
+                            </div>
+                            <p class="result-note updated-line">Reviewed December 2, 2026 · <a href="methodology.html">How we calculate</a></p>
+                            <a class="ts-sticky-total" href="#otResults" aria-hidden="true" tabindex="-1">
+                                <span>Overtime</span>
+                                <strong id="otSticky">$300.00</strong>
+                                <strong id="otStickyTotal">$1,100.00 total</strong>
+                            </a>
                         </div>
 
-                        <div class="calculator-result">
+                        <div class="calculator-result" id="otResults" aria-live="polite">
                             <div class="result-box">
-                                <div class="result-label">Estimated Overtime Pay</div>
-                                <div class="result-value" id="overtimeResult">$0.00</div>
-                                <p id="overtimeDescription">
-                                    Your estimated overtime earnings will appear here.
-                                </p>
+                                <div class="result-label">Overtime pay</div>
+                                <div class="result-value" id="otPayResult">$300.00</div>
+                                <p id="otSummary">10 h × $30.00</p>
                             </div>
-
                             <div class="result-details">
-                                <div class="detail-row">
-                                    <span>Regular Hourly Pay</span>
-                                    <strong id="hourlyDisplay">$0.00</strong>
-                                </div>
-                                <div class="detail-row">
-                                    <span>Overtime Hours</span>
-                                    <strong id="hoursDisplay">0</strong>
-                                </div>
-                                <div class="detail-row">
-                                    <span>Overtime Rate</span>
-                                    <strong id="multiplierDisplay">1.5x</strong>
-                                </div>
+                                <div class="detail-row"><span>Overtime rate</span><strong id="otRateDisplay">$30.00 / hour</strong></div>
+                                <div class="detail-row"><span>Regular pay</span><strong id="otRegularPay">$800.00</strong></div>
+                                <div class="detail-row" id="otDoubleRow" hidden><span>Double-time pay</span><strong id="otDoublePay">$0.00</strong></div>
+                                <div class="detail-row detail-row-total"><span>Total pay this week</span><strong id="otTotalPay">$1,100.00</strong></div>
+                                <div class="detail-row"><span>Average pay per hour worked</span><strong id="otEffective">$22.00 / hour</strong></div>
+                                <div class="detail-row"><span>Overtime per year at this pace</span><strong id="otYearly">$15,600</strong></div>
                             </div>
+                            <a class="secondary-button small-button result-link" href="take-home-pay-calculator.html">See take-home pay after taxes →</a>
                         </div>
                     </div>
                 </div>
@@ -169,47 +233,44 @@
 
         <section class="info-section">
             <div class="container">
+                <div class="section-heading">
+                    <h2>Time and a Half and Double Time Chart</h2>
+                    <p>Overtime rates for common hourly wages.</p>
+                </div>
                 <div class="info-box">
-                    <h2>What Is Overtime Pay?</h2>
-                    <p>
-                        Overtime pay is the extra money you earn when you work more than your normal schedule.
-                        In many jobs, overtime hours are paid at a higher rate than regular hours, such as
-                        1.5 times your hourly wage or even 2 times your hourly wage.
-                    </p>
-                    <p>
-                        This calculator helps estimate how much extra income you may earn from overtime.
-                        It is useful for checking paycheck expectations, comparing work schedules, and understanding
-                        the financial impact of working beyond standard hours.
-                    </p>
+                    <div class="table-wrap">
+                        <table class="data-table ot-table">
+                            <thead><tr><th>Regular rate</th><th>Time and a half (1.5×)</th><th>Double time (2×)</th><th>10 h of overtime at 1.5×</th></tr></thead>
+                            <tbody>
+                                <tr><td>$10.00</td><td>$15.00</td><td>$20.00</td><td>$150</td></tr>
+                                <tr><td>$12.00</td><td>$18.00</td><td>$24.00</td><td>$180</td></tr>
+                                <tr><td>$15.00</td><td>$22.50</td><td>$30.00</td><td>$225</td></tr>
+                                <tr><td>$16.00</td><td>$24.00</td><td>$32.00</td><td>$240</td></tr>
+                                <tr><td>$17.00</td><td>$25.50</td><td>$34.00</td><td>$255</td></tr>
+                                <tr><td>$18.00</td><td>$27.00</td><td>$36.00</td><td>$270</td></tr>
+                                <tr><td>$20.00</td><td>$30.00</td><td>$40.00</td><td>$300</td></tr>
+                                <tr><td>$22.00</td><td>$33.00</td><td>$44.00</td><td>$330</td></tr>
+                                <tr><td>$25.00</td><td>$37.50</td><td>$50.00</td><td>$375</td></tr>
+                                <tr><td>$28.00</td><td>$42.00</td><td>$56.00</td><td>$420</td></tr>
+                                <tr><td>$30.00</td><td>$45.00</td><td>$60.00</td><td>$450</td></tr>
+                                <tr><td>$35.00</td><td>$52.50</td><td>$70.00</td><td>$525</td></tr>
+                                <tr><td>$40.00</td><td>$60.00</td><td>$80.00</td><td>$600</td></tr>
+                                <tr><td>$45.00</td><td>$67.50</td><td>$90.00</td><td>$675</td></tr>
+                                <tr><td>$50.00</td><td>$75.00</td><td>$100.00</td><td>$750</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="info-section alt-section">
+        <section class="info-section">
             <div class="container">
-                <div class="section-heading">
-                    <h2>How to Use This Overtime Pay Calculator</h2>
-                    <p>Use the calculator in three quick steps.</p>
-                </div>
-
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <h3>Enter your hourly pay</h3>
-                        <p>Type the amount you normally earn for each regular working hour.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <h3>Enter overtime details</h3>
-                        <p>Add the number of overtime hours and choose the overtime multiplier you want to use.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">3</div>
-                        <h3>View your overtime result</h3>
-                        <p>See the estimated amount of extra income earned from overtime work.</p>
-                    </div>
+                <div class="info-box">
+                    <h2>When Do You Get Paid Overtime?</h2>
+                    <p>Under the federal Fair Labor Standards Act (FLSA), non-exempt employees must be paid at least <strong>1.5 times their regular rate</strong> for every hour over 40 in a workweek. The workweek is a fixed 7-day period set by your employer, and hours cannot be averaged across two weeks.</p>
+                    <p>Most salaried employees earning less than $684 a week ($35,568 a year) also qualify for overtime. Many salaried managers and professionals above that level are exempt.</p>
+                    <p>Some states go further. <strong>California</strong> requires 1.5× pay for hours over 8 in a day and 2× pay for hours over 12 in a day, plus overtime on the seventh day in a row. Alaska, Colorado, and Nevada also have daily overtime rules. Enter daily overtime hours in the fields above to include them.</p>
                 </div>
             </div>
         </section>
@@ -217,13 +278,14 @@
         <section class="formula-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>Overtime Pay Formula</h2>
-                    <p>This calculator uses a simple overtime earnings formula.</p>
+                    <h2>Formulas</h2>
+                    <p>These are the exact formulas the calculator uses.</p>
                 </div>
-
                 <div class="formula-card">
-                    <div class="formula-line">Overtime Rate = Hourly Pay × Multiplier</div>
-                    <div class="formula-line">Overtime Pay = Overtime Rate × Overtime Hours</div>
+                    <div class="formula-line">Overtime rate = Regular rate × 1.5</div>
+                    <div class="formula-line">Overtime pay = Overtime hours × Overtime rate</div>
+                    <div class="formula-line">Double-time pay = Double-time hours × Regular rate × 2</div>
+                    <div class="formula-line">Total weekly pay = Regular hours × Rate + Overtime pay + Double-time pay</div>
                 </div>
             </div>
         </section>
@@ -231,64 +293,30 @@
         <section class="examples-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>Examples of Overtime Pay</h2>
-                    <p>Here are a few simple examples of overtime earnings.</p>
+                    <h2>Overtime Pay Examples</h2>
+                    <p>Common situations, worked out step by step.</p>
                 </div>
-
                 <div class="examples-grid">
                     <div class="example-card">
-                        <h3>Time-and-a-Half Example</h3>
-                        <p><strong>Hourly pay:</strong> $20</p>
-                        <p><strong>Overtime hours:</strong> 10</p>
-                        <p><strong>Multiplier:</strong> 1.5x</p>
-                        <p><strong>Overtime pay:</strong> $300</p>
+                        <h3>10 hours of overtime</h3>
+                        <p><strong>Rate:</strong> $20 an hour</p>
+                        <p><strong>Overtime rate:</strong> $20 × 1.5 = $30</p>
+                        <p><strong>Overtime pay:</strong> 10 × $30 = $300</p>
+                        <p><strong>Week total:</strong> $800 + $300 = $1,100</p>
                     </div>
-
                     <div class="example-card">
-                        <h3>Double Time Example</h3>
-                        <p><strong>Hourly pay:</strong> $18</p>
-                        <p><strong>Overtime hours:</strong> 8</p>
-                        <p><strong>Multiplier:</strong> 2x</p>
-                        <p><strong>Overtime pay:</strong> $288</p>
+                        <h3>A 45-hour week</h3>
+                        <p><strong>Rate:</strong> $18 an hour</p>
+                        <p><strong>Overtime rate:</strong> $27</p>
+                        <p><strong>Overtime pay:</strong> 5 × $27 = $135</p>
+                        <p><strong>Week total:</strong> $720 + $135 = $855</p>
                     </div>
-
                     <div class="example-card">
-                        <h3>Another Example</h3>
-                        <p><strong>Hourly pay:</strong> $25</p>
-                        <p><strong>Overtime hours:</strong> 6</p>
-                        <p><strong>Multiplier:</strong> 1.5x</p>
-                        <p><strong>Overtime pay:</strong> $225</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="use-cases-section">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Why Use an Overtime Pay Calculator?</h2>
-                    <p>This tool helps answer common questions about extra work earnings.</p>
-                </div>
-
-                <div class="use-cases-grid">
-                    <div class="use-case-card">
-                        <h3>Track extra income</h3>
-                        <p>See how much additional money overtime work may add to your paycheck.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Compare schedules</h3>
-                        <p>Estimate whether extra shifts or overtime hours are worth the added time.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Plan finances better</h3>
-                        <p>Use overtime estimates to understand short-term income increases and spending power.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Understand pay rules</h3>
-                        <p>See how different overtime multipliers change the amount earned per extra hour.</p>
+                        <h3>12-hour day in California</h3>
+                        <p><strong>Rate:</strong> $25 an hour</p>
+                        <p><strong>First 8 hours:</strong> 8 × $25 = $200</p>
+                        <p><strong>Hours 9–12 at 1.5×:</strong> 4 × $37.50 = $150</p>
+                        <p><strong>Day total:</strong> $350</p>
                     </div>
                 </div>
             </div>
@@ -296,49 +324,27 @@
 
         <section class="faq-section">
             <div class="container">
-                <h2>Overtime Pay Calculator FAQ</h2>
-
+                <h2>Overtime Calculator FAQ</h2>
                 <div class="faq-list">
                     <div class="faq-item">
-                        <h3>What is time-and-a-half?</h3>
-                        <p>
-                            Time-and-a-half means you earn 1.5 times your regular hourly pay for each overtime hour worked.
-                        </p>
+                        <h3>How do I calculate time and a half?</h3>
+                        <p>Multiply your hourly rate by 1.5. At $20 an hour, time and a half is $30 an hour. Then multiply by your overtime hours: 10 hours × $30 = $300.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>How do I calculate overtime pay?</h3>
-                        <p>
-                            Multiply your regular hourly pay by the overtime multiplier and then multiply that result by the number of overtime hours.
-                        </p>
+                        <h3>What is double time pay?</h3>
+                        <p>Double time is twice your regular rate. At $20 an hour, double time is $40 an hour. Federal law does not require double time, but California requires it for hours over 12 in a day, and some employers and union contracts pay it for holidays.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>What is double time?</h3>
-                        <p>
-                            Double time means you earn 2 times your normal hourly rate for overtime hours.
-                        </p>
+                        <h3>When does overtime start?</h3>
+                        <p>Under federal law, overtime starts after 40 hours in a workweek for non-exempt employees. A few states, including California, also require overtime after 8 hours in a single day.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>Does this calculator include regular pay?</h3>
-                        <p>
-                            No. This calculator focuses on overtime earnings only, not your total regular paycheck.
-                        </p>
+                        <h3>Is overtime taxed more?</h3>
+                        <p>No. Overtime is taxed at the same rates as regular pay, but a large paycheck can be withheld at a higher rate, which usually evens out when you file. For 2025 through 2028, eligible workers can deduct some qualified overtime pay on their federal return.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>Can I use multipliers other than 1.5x?</h3>
-                        <p>
-                            Yes. This page includes multiple overtime rate options such as 1.5x, 2x, 2.5x, and 3x.
-                        </p>
-                    </div>
-
-                    <div class="faq-item">
-                        <h3>Is overtime required by law?</h3>
-                        <p>
-                            Overtime rules depend on your location, labor laws, and employment situation. This calculator is for estimating pay only.
-                        </p>
+                        <h3>Do salaried employees get overtime?</h3>
+                        <p>Salaried employees earning less than $684 a week ($35,568 a year) are generally entitled to overtime. Above that, it depends on whether your job duties make you exempt.</p>
                     </div>
                 </div>
             </div>
@@ -348,32 +354,23 @@
             <div class="container">
                 <div class="section-heading">
                     <h2>Related Calculators</h2>
-                    <p>Use these tools to estimate paycheck, income, and budget details more clearly.</p>
+                    <p>See what your overtime does to your weekly and yearly pay.</p>
                 </div>
-
                 <div class="cards cards-better">
+                    <a class="card card-link" href="work-hours-calculator.html">
+                        <span class="card-tag">Hours</span>
+                        <h3>Work Hours Calculator</h3>
+                        <p>Total your hours from a time card, with automatic overtime over 40.</p>
+                    </a>
                     <a class="card card-link" href="weekly-pay-calculator.html">
                         <span class="card-tag">Paycheck</span>
                         <h3>Weekly Pay Calculator</h3>
-                        <p>Estimate weekly earnings before tax and after tax.</p>
+                        <p>Your weekly paycheck before and after tax.</p>
                     </a>
-
-                    <a class="card card-link" href="hourly-to-salary.html">
-                        <span class="card-tag">Convert</span>
-                        <h3>Hourly to Salary Calculator</h3>
-                        <p>Convert hourly pay into weekly, monthly, and annual income estimates.</p>
-                    </a>
-
                     <a class="card card-link" href="take-home-pay-calculator.html">
                         <span class="card-tag">Net Pay</span>
                         <h3>Take-Home Pay Calculator</h3>
-                        <p>Estimate net pay after taxes using gross income and tax rate.</p>
-                    </a>
-
-                    <a class="card card-link" href="budget-calculator.html">
-                        <span class="card-tag">Budget</span>
-                        <h3>Budget Calculator</h3>
-                        <p>Plan expenses and savings using your estimated paycheck and income.</p>
+                        <p>What you keep after 2026 federal and state taxes.</p>
                     </a>
                 </div>
             </div>
@@ -421,6 +418,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261202c"></script>
+    <script src="js/pay-tools.js?v=20261202d"></script>
 </body>
 </html>

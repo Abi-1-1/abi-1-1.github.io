@@ -24,7 +24,91 @@
         crossorigin="anonymous"></script>
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="css/style.css?v=20261202c">
+    <link rel="stylesheet" href="css/style.css?v=20261202d">
+
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Weekly Pay Calculator",
+    "url": "https://abi-1-1.github.io/weekly-pay-calculator.html",
+    "description": "Estimate weekly gross pay from hourly pay, hours, and overtime, plus weekly take-home pay after 2026 federal and state taxes.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "dateModified": "2026-12-02",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Work Pay Calculator",
+        "url": "https://abi-1-1.github.io/"
+    }
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://abi-1-1.github.io/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Weekly Pay Calculator",
+            "item": "https://abi-1-1.github.io/weekly-pay-calculator.html"
+        }
+    ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "How much is $20 an hour weekly?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "At 40 hours a week, $20 an hour is $800 a week before taxes. After 2026 federal tax, Social Security, and Medicare, a single filer in a state with no income tax keeps about $685 a week."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How do I calculate my weekly paycheck?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Multiply your hourly pay by your hours, add overtime at 1.5 times your rate for hours over 40, then subtract taxes. The calculator does the tax part for your state automatically."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How much tax comes out of an $800 weekly paycheck?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "For a single filer in 2026, about $54 in federal income tax and $61 in Social Security and Medicare. State tax ranges from $0 in Texas or Florida to about $37 a week in Illinois."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Why does my actual paycheck differ slightly?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Employers withhold using W-4 settings and payroll tables, and may deduct insurance, retirement, or local taxes. This calculator estimates the tax you owe for the year, spread evenly across 52 weeks."
+            }
+        }
+    ]
+}
+    </script>
 </head>
 <body>
 
@@ -49,7 +133,7 @@
                     </div>
                 </div>
 
-                                <div class="dropdown">
+                <div class="dropdown">
                     <a href="#" class="dropdown-toggle">Guides ▾</a>
                     <div class="dropdown-menu">
                         <a href="how-to-compare-job-offers.html">How to Compare Job Offers</a>
@@ -63,100 +147,75 @@
     </header>
 
     <main>
-        <section class="hero hero-large">
+        <section class="hero hero-compact">
             <div class="container">
-                <div class="hero-box hero-grid">
-                    <div class="hero-text">
-                        <span class="hero-badge">Free Weekly Earnings Tool</span>
-                        <h1>Weekly Pay Calculator</h1>
-                        <p>
-                            Estimate your weekly pay in seconds using hourly wage, hours worked per week,
-                            and an optional tax rate. This free Weekly Pay Calculator helps you understand
-                            gross weekly income and a simple after-tax estimate for budgeting, job planning,
-                            and paycheck comparisons in the USA.
-                        </p>
-
-                        <div class="hero-actions">
-                            <a class="main-button" href="#calculator">Use the Calculator</a>
-                            <a class="secondary-button" href="take-home-pay-calculator.html">Estimate Net Pay</a>
-                        </div>
-
-                        <div class="hero-points">
-                            <div class="hero-point">Estimate gross weekly pay</div>
-                            <div class="hero-point">See a simple after-tax result</div>
-                            <div class="hero-point">Useful for work and budgeting</div>
-                        </div>
-                    </div>
-
-                    <div class="hero-side-card">
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">What it does</div>
-                            <div class="mini-stat-title">Calculate weekly income</div>
-                            <p>Estimate how much you earn each week from hourly pay and weekly work hours.</p>
-                        </div>
-
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">Helpful for</div>
-                            <div class="mini-stat-title">Pay and budget planning</div>
-                            <p>Understand weekly earnings before tax and after tax for clearer financial planning.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="calculator-section" id="calculator">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Calculate Your Weekly Pay</h2>
-                    <p>Enter hourly pay, hours worked per week, and tax rate to estimate weekly earnings.</p>
+                <div class="hero-head">
+                    <span class="hero-badge">2026 taxes · All 50 states</span>
+                    <h1>Weekly Pay Calculator</h1>
+                    <p>See your weekly paycheck before and after taxes. Enter your hourly pay, hours, and any overtime, then pick your state.</p>
                 </div>
 
-                <div class="calculator-card">
-                    <div class="calculator-grid">
+                <div class="calculator-card" id="calculator">
+                    <div class="calculator-grid calc-grid-wide">
                         <div class="calculator-form">
                             <div class="form-group">
-                                <label for="hourlyRate">Hourly Pay</label>
-                                <input type="number" id="hourlyRate" placeholder="Enter hourly pay" min="0" step="0.01">
+                                <label for="hourlyRate">Hourly pay ($)</label>
+                                <input type="number" id="hourlyRate" inputmode="decimal" min="0" step="0.01" value="20">
                             </div>
-
-                            <div class="form-group">
-                                <label for="weeklyHours">Hours per Week</label>
-                                <input type="number" id="weeklyHours" placeholder="Enter hours worked per week" min="0" step="0.01">
+                            <div class="quick-picks" aria-label="Common values">
+                                <span class="quick-picks-label">Try:</span>
+                                <button type="button" class="chip" data-value="15">$15</button>
+                                <button type="button" class="chip" data-value="18">$18</button>
+                                <button type="button" class="chip" data-value="20">$20</button>
+                                <button type="button" class="chip" data-value="25">$25</button>
+                                <button type="button" class="chip" data-value="30">$30</button>
                             </div>
-
-                            <div class="form-group">
-                                <label for="weeklyTaxRate">Tax Rate (%)</label>
-                                <input type="number" id="weeklyTaxRate" placeholder="Enter tax rate" min="0" max="100" step="0.01">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="weeklyHours">Hours per week</label>
+                                    <input type="number" id="weeklyHours" inputmode="decimal" min="0" max="168" step="0.5" value="40">
+                                </div>
+                                <div class="form-group">
+                                    <label for="wpOvertime">Overtime hours <span class="label-hint">(1.5×)</span></label>
+                                    <input type="number" id="wpOvertime" inputmode="decimal" min="0" step="0.5" placeholder="0">
+                                </div>
                             </div>
-
-                            <button class="main-button calc-button">Calculate Weekly Pay</button>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="wpState">State <span class="label-hint">(for after-tax pay)</span></label>
+                                    <select id="wpState"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="wpStatus">Filing status</label>
+                                    <select id="wpStatus">
+                                        <option value="single" selected>Single</option>
+                                        <option value="married">Married filing jointly</option>
+                                        <option value="hoh">Head of household</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="result-note updated-line">Reviewed December 2, 2026 · <a href="methodology.html">How we calculate</a></p>
+                            <a class="ts-sticky-total" href="#wpResults" aria-hidden="true" tabindex="-1">
+                                <span>Weekly</span>
+                                <strong id="wpSticky">$800.00</strong>
+                                <strong id="wpStickyNet"></strong>
+                            </a>
                         </div>
 
-                        <div class="calculator-result">
+                        <div class="calculator-result" id="wpResults" aria-live="polite">
                             <div class="result-box">
-                                <div class="result-label">Estimated Weekly Pay</div>
-                                <div class="result-value" id="weeklyPayResult">$0.00</div>
-                                <p id="weeklyResultDescription">
-                                    Your estimated weekly pay will appear here.
-                                </p>
+                                <div class="result-label">Weekly pay (before tax)</div>
+                                <div class="result-value" id="weeklyPayResult">$800.00</div>
+                                <p id="wpSummary">$20.00 × 40 h, before tax</p>
                             </div>
-
                             <div class="result-details">
-                                <div class="detail-row">
-                                    <span>Gross Weekly Pay</span>
-                                    <strong id="weeklyGrossDisplay">$0.00</strong>
-                                </div>
-                                <div class="detail-row">
-                                    <span>Estimated Taxes</span>
-                                    <strong id="weeklyTaxDisplay">$0.00</strong>
-                                </div>
-                                <div class="detail-row">
-                                    <span>Net Weekly Pay</span>
-                                    <strong id="weeklyNetDisplay">$0.00</strong>
-                                </div>
+                                <div class="detail-row"><span id="wpTaxLabel">Taxes (federal, FICA, state)</span><strong id="wpTaxes">—</strong></div>
+                                <div class="detail-row detail-row-total"><span>Weekly take-home pay</span><strong id="wpNet">—</strong></div>
+                                <div class="detail-row"><span>Every 2 weeks (gross)</span><strong id="wpBiweekly">$1,600.00</strong></div>
+                                <div class="detail-row"><span>Monthly (gross)</span><strong id="wpMonthly">$3,466.67</strong></div>
+                                <div class="detail-row"><span>Yearly (gross)</span><strong id="wpYearly">$41,600</strong></div>
                             </div>
+                            <a class="secondary-button small-button result-link" href="take-home-pay-calculator.html">Add 401(k), kids, insurance →</a>
                         </div>
                     </div>
                 </div>
@@ -166,46 +225,32 @@
         <section class="info-section">
             <div class="container">
                 <div class="info-box">
-                    <h2>What Is Weekly Pay?</h2>
-                    <p>
-                        Weekly pay is the amount of money you earn in one week of work. For hourly workers,
-                        weekly pay is usually calculated by multiplying hourly wage by the number of hours
-                        worked during the week.
-                    </p>
-                    <p>
-                        This calculator helps estimate gross weekly income and a simple after-tax weekly
-                        pay result. It is useful for part-time work, full-time jobs, side income planning,
-                        and paycheck comparisons.
-                    </p>
+                    <h2>How Weekly Pay Is Calculated</h2>
+                    <p>Your weekly gross pay is your hourly rate times the hours you worked, plus overtime at 1.5 times your rate for hours over 40. At $20 an hour for 40 hours, that is $800 before taxes.</p>
+                    <p>Take-home pay is what is left after federal income tax, Social Security (6.2%), Medicare (1.45%), and state income tax. The calculator uses the 2026 federal brackets and your state's 2026 rates, treating every week like the one you entered. For 401(k), health insurance, or children, use the full <a href="take-home-pay-calculator.html">Take-Home Pay Calculator</a>.</p>
                 </div>
             </div>
         </section>
 
-        <section class="info-section alt-section">
+        <section class="info-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>How to Use This Weekly Pay Calculator</h2>
-                    <p>Use the calculator in three simple steps.</p>
+                    <h2>$800 a Week After Taxes by State</h2>
+                    <p>40 hours at $20 an hour, single filer, 2026 taxes.</p>
                 </div>
-
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <h3>Enter your hourly pay</h3>
-                        <p>Type the amount you earn for each hour worked.</p>
+                <div class="info-box">
+                    <div class="table-wrap">
+                        <table class="data-table weekly-table">
+                            <thead><tr><th>State</th><th>Weekly take-home</th><th>Monthly take-home</th><th>State tax per year</th></tr></thead>
+                            <tbody>
+                                <tr><td>Texas, Florida (no income tax)</td><td>$684.72</td><td>$2,967</td><td>$0</td></tr>
+                                <tr><td>California</td><td>$672.16</td><td>$2,913</td><td>$653</td></tr>
+                                <tr><td>New York</td><td>$653.00</td><td>$2,830</td><td>$1,649</td></tr>
+                                <tr><td>Illinois</td><td>$647.91</td><td>$2,808</td><td>$1,914</td></tr>
+                            </tbody>
+                        </table>
                     </div>
-
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <h3>Enter weekly hours and tax rate</h3>
-                        <p>Add how many hours you work per week and the tax percentage you want to estimate.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">3</div>
-                        <h3>View your weekly results</h3>
-                        <p>See gross weekly pay, estimated taxes, and net weekly pay in one place.</p>
-                    </div>
+                    <p class="result-note table-note">Federal income tax on $41,600 a year is $2,812 and FICA is $3,182 in every state. Local taxes are not included.</p>
                 </div>
             </div>
         </section>
@@ -213,14 +258,13 @@
         <section class="formula-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>Weekly Pay Formula</h2>
-                    <p>This calculator uses simple weekly earnings formulas.</p>
+                    <h2>Formulas</h2>
+                    <p>These are the exact formulas the calculator uses.</p>
                 </div>
-
                 <div class="formula-card">
-                    <div class="formula-line">Gross Weekly Pay = Hourly Pay × Hours per Week</div>
-                    <div class="formula-line">Estimated Taxes = Gross Weekly Pay × (Tax Rate ÷ 100)</div>
-                    <div class="formula-line">Net Weekly Pay = Gross Weekly Pay − Estimated Taxes</div>
+                    <div class="formula-line">Weekly gross = Hourly pay × Hours + Overtime hours × Hourly pay × 1.5</div>
+                    <div class="formula-line">Weekly take-home = (Yearly gross − Yearly taxes) ÷ 52</div>
+                    <div class="formula-line">Monthly = Weekly × 52 ÷ 12 · Yearly = Weekly × 52</div>
                 </div>
             </div>
         </section>
@@ -228,67 +272,29 @@
         <section class="examples-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>Examples of Weekly Pay</h2>
-                    <p>Here are a few examples of weekly earnings before tax and after tax.</p>
+                    <h2>Weekly Pay Examples</h2>
+                    <p>Before taxes unless noted.</p>
                 </div>
-
                 <div class="examples-grid">
                     <div class="example-card">
-                        <h3>Full-Time Example</h3>
-                        <p><strong>Hourly pay:</strong> $20</p>
-                        <p><strong>Hours per week:</strong> 40</p>
-                        <p><strong>Gross weekly pay:</strong> $800</p>
-                        <p><strong>Tax rate:</strong> 10%</p>
-                        <p><strong>Net weekly pay:</strong> $720</p>
+                        <h3>Full time at $20</h3>
+                        <p><strong>Hours:</strong> 40</p>
+                        <p><strong>Weekly gross:</strong> $800</p>
+                        <p><strong>Take-home in Texas:</strong> $684.72</p>
                     </div>
-
                     <div class="example-card">
-                        <h3>Part-Time Example</h3>
-                        <p><strong>Hourly pay:</strong> $18</p>
-                        <p><strong>Hours per week:</strong> 25</p>
-                        <p><strong>Gross weekly pay:</strong> $450</p>
-                        <p><strong>Tax rate:</strong> 8%</p>
-                        <p><strong>Net weekly pay:</strong> $414</p>
+                        <h3>With 5 hours overtime</h3>
+                        <p><strong>Rate:</strong> $25 an hour</p>
+                        <p><strong>Regular:</strong> 40 × $25 = $1,000</p>
+                        <p><strong>Overtime:</strong> 5 × $37.50 = $187.50</p>
+                        <p><strong>Weekly gross:</strong> $1,187.50</p>
                     </div>
-
                     <div class="example-card">
-                        <h3>Another Weekly Example</h3>
-                        <p><strong>Hourly pay:</strong> $30</p>
-                        <p><strong>Hours per week:</strong> 35</p>
-                        <p><strong>Gross weekly pay:</strong> $1,050</p>
-                        <p><strong>Tax rate:</strong> 12%</p>
-                        <p><strong>Net weekly pay:</strong> $924</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="use-cases-section">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Why Use a Weekly Pay Calculator?</h2>
-                    <p>This tool helps with common income and paycheck questions.</p>
-                </div>
-
-                <div class="use-cases-grid">
-                    <div class="use-case-card">
-                        <h3>Estimate weekly earnings</h3>
-                        <p>Quickly calculate how much you may earn in one week from hourly work.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Plan a budget</h3>
-                        <p>Use weekly net pay estimates to better manage bills, spending, and savings.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Compare work schedules</h3>
-                        <p>See how different hourly rates or weekly hours affect your paycheck.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Understand taxes</h3>
-                        <p>Get a simple idea of how tax percentages may change your weekly take-home pay.</p>
+                        <h3>Part time</h3>
+                        <p><strong>Rate:</strong> $16 an hour</p>
+                        <p><strong>Hours:</strong> 25</p>
+                        <p><strong>Weekly gross:</strong> $400</p>
+                        <p><strong>Yearly gross:</strong> $20,800</p>
                     </div>
                 </div>
             </div>
@@ -297,51 +303,22 @@
         <section class="faq-section">
             <div class="container">
                 <h2>Weekly Pay Calculator FAQ</h2>
-
                 <div class="faq-list">
                     <div class="faq-item">
-                        <h3>How do I calculate weekly pay?</h3>
-                        <p>
-                            Weekly pay is usually calculated by multiplying hourly pay by hours worked per week.
-                            If you want net pay, subtract estimated taxes from gross weekly pay.
-                        </p>
+                        <h3>How much is $20 an hour weekly?</h3>
+                        <p>At 40 hours a week, $20 an hour is $800 a week before taxes. After 2026 federal tax, Social Security, and Medicare, a single filer in a state with no income tax keeps about $685 a week.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>How much is 40 hours a week at $20 per hour?</h3>
-                        <p>
-                            At $20 per hour for 40 hours, gross weekly pay is $800 before tax.
-                        </p>
+                        <h3>How do I calculate my weekly paycheck?</h3>
+                        <p>Multiply your hourly pay by your hours, add overtime at 1.5 times your rate for hours over 40, then subtract taxes. The calculator does the tax part for your state automatically.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>Can I calculate weekly pay after tax?</h3>
-                        <p>
-                            Yes. This calculator includes a tax rate field so you can estimate net weekly pay after tax.
-                        </p>
+                        <h3>How much tax comes out of an $800 weekly paycheck?</h3>
+                        <p>For a single filer in 2026, about $54 in federal income tax and $61 in Social Security and Medicare. State tax ranges from $0 in Texas or Florida to about $37 a week in Illinois.</p>
                     </div>
-
                     <div class="faq-item">
-                        <h3>Is this calculator exact?</h3>
-                        <p>
-                            No. This is a simplified estimate. Actual paycheck deductions may vary depending on taxes,
-                            benefits, state rules, and employer payroll details.
-                        </p>
-                    </div>
-
-                    <div class="faq-item">
-                        <h3>Can I use this for part-time work?</h3>
-                        <p>
-                            Yes. You can enter any hourly rate and any number of weekly hours for part-time calculations.
-                        </p>
-                    </div>
-
-                    <div class="faq-item">
-                        <h3>Why is weekly pay useful for budgeting?</h3>
-                        <p>
-                            Weekly pay gives you a shorter-term view of income, which can help with spending,
-                            saving, and planning regular expenses.
-                        </p>
+                        <h3>Why does my actual paycheck differ slightly?</h3>
+                        <p>Employers withhold using W-4 settings and payroll tables, and may deduct insurance, retirement, or local taxes. This calculator estimates the tax you owe for the year, spread evenly across 52 weeks.</p>
                     </div>
                 </div>
             </div>
@@ -351,32 +328,23 @@
             <div class="container">
                 <div class="section-heading">
                     <h2>Related Calculators</h2>
-                    <p>Use these tools to estimate salary, paycheck, and budget details more accurately.</p>
+                    <p>Go from your weekly check to the bigger picture.</p>
                 </div>
-
                 <div class="cards cards-better">
-                    <a class="card card-link" href="monthly-pay-calculator.html">
-                        <span class="card-tag">Paycheck</span>
-                        <h3>Monthly Pay Calculator</h3>
-                        <p>Estimate monthly income from salary, hourly wages, or weekly pay.</p>
-                    </a>
-
-                    <a class="card card-link" href="take-home-pay-calculator.html">
-                        <span class="card-tag">Net Pay</span>
-                        <h3>Take-Home Pay Calculator</h3>
-                        <p>Estimate net pay after taxes using gross income and tax rate.</p>
-                    </a>
-
                     <a class="card card-link" href="work-hours-calculator.html">
                         <span class="card-tag">Hours</span>
                         <h3>Work Hours Calculator</h3>
-                        <p>Calculate hours worked and estimate pay from your time and rate.</p>
+                        <p>Total your weekly hours from a time card.</p>
                     </a>
-
-                    <a class="card card-link" href="budget-calculator.html">
-                        <span class="card-tag">Budget</span>
-                        <h3>Budget Calculator</h3>
-                        <p>Plan expenses and savings using your income estimate.</p>
+                    <a class="card card-link" href="monthly-pay-calculator.html">
+                        <span class="card-tag">Paycheck</span>
+                        <h3>Monthly Pay Calculator</h3>
+                        <p>Your monthly income before and after tax.</p>
+                    </a>
+                    <a class="card card-link" href="take-home-pay-calculator.html">
+                        <span class="card-tag">Net Pay</span>
+                        <h3>Take-Home Pay Calculator</h3>
+                        <p>Full 2026 paycheck with 401(k) and insurance.</p>
                     </a>
                 </div>
             </div>
@@ -424,6 +392,8 @@
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261202c"></script>
+    <script src="js/tax-data-2026.js?v=20261202d"></script>
+    <script src="js/take-home.js?v=20261202d"></script>
+    <script src="js/pay-tools.js?v=20261202d"></script>
 </body>
 </html>
