@@ -1905,3 +1905,357 @@ main section {
         display: none;
     }
 }
+
+/* =========================================================
+   Hourly to salary: quick-pick chips, clickable salary chart
+   ========================================================= */
+.calc-grid-wide {
+    grid-template-columns: 1.15fr 1fr;
+}
+
+.calc-grid-wide .calculator-result {
+    position: sticky;
+    top: 100px;
+}
+
+.quick-picks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.quick-picks-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: 2px;
+}
+
+.chip {
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-highlight);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.85);
+    transform: translateY(-1px);
+}
+
+.chip.is-active {
+    color: #fff;
+    background: var(--accent-grad);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.result-link {
+    width: fit-content;
+    max-width: 100%;
+}
+
+.salary-table td:nth-child(4) {
+    font-weight: inherit;
+    color: inherit;
+}
+
+.salary-table td:first-child {
+    font-weight: 700;
+}
+
+.salary-table td:nth-child(2) {
+    font-weight: 800;
+}
+
+.salary-table tbody tr {
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.salary-table tbody tr:hover td,
+.salary-table tbody tr:focus-visible td {
+    background: rgba(47, 107, 255, 0.07);
+}
+
+.salary-table tbody tr:focus-visible {
+    outline: none;
+}
+
+.salary-table tbody tr.is-active td {
+    background: rgba(47, 107, 255, 0.13);
+}
+
+.salary-table tbody td:first-child { border-radius: 12px 0 0 12px; }
+.salary-table tbody td:last-child { border-radius: 0 12px 12px 0; }
+
+.table-note {
+    margin-top: 14px;
+}
+
+@media (max-width: 1100px) {
+    .calc-grid-wide {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-grid-wide .calculator-result {
+        position: static;
+    }
+}
+
+/* [hidden] must win over component display rules (e.g. .detail-row is flex) */
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    /* Short label/value pairs read better on one line, even on phones */
+    .detail-row {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .salary-table th:nth-child(4),
+    .salary-table td:nth-child(4),
+    .salary-table th:nth-child(5),
+    .salary-table td:nth-child(5) {
+        display: none;
+    }
+
+    .result-link {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   Take-home pay: breakdown bar, pay table, extras
+   ========================================================= */
+:root {
+    --seg-net: #2f6bff;
+    --seg-fed: #ff8a5c;
+    --seg-fica: #ffc24d;
+    --seg-state: #b06cff;
+    --seg-save: #2ec4a6;
+}
+
+.calc-more {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    padding: 4px 16px;
+}
+
+.calc-more summary {
+    cursor: pointer;
+    padding: 10px 0;
+    font-weight: 700;
+    color: var(--primary);
+    list-style: none;
+}
+
+.calc-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.calc-more summary::before {
+    content: "+";
+    display: inline-block;
+    width: 1.2em;
+    font-weight: 800;
+}
+
+.calc-more[open] summary::before {
+    content: "−";
+}
+
+.calc-more[open] {
+    padding-bottom: 14px;
+}
+
+.updated-line a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.pay-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 1px 3px rgba(40, 55, 120, 0.15);
+}
+
+.pay-bar-seg {
+    display: block;
+    height: 100%;
+    transition: width 0.35s ease;
+}
+
+.seg-net { background: var(--seg-net); }
+.seg-fed { background: var(--seg-fed); }
+.seg-fica { background: var(--seg-fica); }
+.seg-state { background: var(--seg-state); }
+.seg-save { background: var(--seg-save); }
+
+.pay-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    font-size: 0.86rem;
+    color: var(--muted);
+}
+
+.pay-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pay-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.pay-legend b {
+    color: var(--text);
+}
+
+.pay-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: var(--glass-highlight);
+}
+
+.pay-table th,
+.pay-table td {
+    padding: 11px 14px;
+    text-align: right;
+    border-bottom: 1px solid rgba(70, 83, 109, 0.10);
+    white-space: nowrap;
+}
+
+.pay-table th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.pay-table td:first-child,
+.pay-table th:first-child {
+    text-align: left;
+    color: var(--muted);
+    white-space: normal;
+}
+
+.pay-table td {
+    font-weight: 600;
+}
+
+.pay-table-total td {
+    border-bottom: none;
+    background: rgba(47, 107, 255, 0.10);
+    color: var(--primary) !important;
+    font-weight: 800;
+}
+
+.result-details-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.state-note {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.steps-list {
+    margin: 14px 0 16px;
+    padding-left: 22px;
+    color: var(--muted);
+    display: grid;
+    gap: 10px;
+}
+
+.steps-list strong {
+    color: var(--text);
+}
+
+.state-table td:nth-child(2),
+.bracket-table td:nth-child(2) {
+    color: inherit;
+}
+
+.state-table td:nth-child(2) {
+    font-weight: 700;
+}
+
+.state-table td:first-child a,
+.state-link {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.state-table td:first-child a:hover {
+    text-decoration: underline;
+}
+
+.bracket-table td:nth-child(4) {
+    color: inherit;
+    font-weight: inherit;
+}
+
+.bracket-table td:first-child {
+    font-weight: 800;
+    color: var(--primary);
+}
+
+@media (max-width: 560px) {
+    .pay-table th,
+    .pay-table td {
+        padding: 10px 10px;
+        font-size: 0.92rem;
+    }
+
+    .result-details-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .bracket-table {
+        min-width: 560px;
+    }
+}
+
+@media (max-width: 560px) {
+    .pay-table td:first-child {
+        min-width: 128px;
+        font-size: 0.88rem;
+        line-height: 1.35;
+    }
+
+    .pay-table th {
+        font-size: 0.7rem;
+    }
+}

@@ -1,0 +1,155 @@
+/* 2026 US payroll tax data used by the take-home pay calculator.
+   Sources (see methodology.html):
+   - Federal brackets and standard deduction: IRS IR-2025-103 / Rev. Proc. 2025-32 (Oct 9, 2025);
+     head of household thresholds via Tax Foundation "2026 Tax Brackets" (citing Rev. Proc. 2025-32).
+   - Child tax credit $2,200 ($1,700 refundable): Tax Foundation 2026 brackets page.
+   - Social Security wage base $184,500: SSA Automatic Determinations.
+   - States: Tax Foundation "State Individual Income Tax Rates and Brackets, 2026" (as of Jan 1, 2026),
+     updated for changes enacted during 2026 and retroactive to Jan 1, 2026:
+     GA HB 463 (4.99%), AR HB1001 (top 3.7%), WV SB 392 (2.11%–4.58%), UT SB 60 (4.45%),
+     SC H.4216 (1.99% / 5.21%).
+   Brackets: [threshold, ratePercent] = rate applies to taxable income above threshold. */
+(function (root) {
+    "use strict";
+
+    var federal = {
+        year: 2026,
+        stdDeduction: { single: 16100, married: 32200, hoh: 24150 },
+        brackets: {
+            single:  [[0, 10], [12400, 12], [50400, 22], [105700, 24], [201775, 32], [256225, 35], [640600, 37]],
+            married: [[0, 10], [24800, 12], [100800, 22], [211400, 24], [403550, 32], [512450, 35], [768700, 37]],
+            hoh:     [[0, 10], [17700, 12], [67450, 22], [105700, 24], [201750, 32], [256200, 35], [640600, 37]]
+        },
+        childCredit: 2200,
+        childCreditRefundable: 1700,
+        childCreditPhaseout: { single: 200000, married: 400000, hoh: 200000 },
+        socialSecurityRate: 6.2,
+        socialSecurityWageBase: 184500,
+        medicareRate: 1.45,
+        additionalMedicareRate: 0.9,
+        additionalMedicareThreshold: { single: 200000, married: 250000, hoh: 200000 }
+    };
+
+    function flat(rate) { return { single: [[0, rate]], married: [[0, rate]] }; }
+    function same(b) { return { single: b, married: b }; }
+
+    /* sd = standard deduction [single, married]; ex = exemption [single, married, perDependent].
+       exCredit: exemptions are tax credits rather than deductions. depCredit: credit per dependent.
+       note: shown under the result for that state. */
+    var states = {
+        AL: { name: "Alabama", b: { single: [[0, 2], [500, 4], [3000, 5]], married: [[0, 2], [1000, 4], [6000, 5]] },
+              sd: [3000, 8500], ex: [1500, 3000, 1000],
+              note: "Alabama lets you deduct federal income tax paid, which this estimate leaves out, so your actual state tax may be lower. Some cities add an occupational tax." },
+        AK: { name: "Alaska", none: true },
+        AZ: { name: "Arizona", b: flat(2.5), sd: [8350, 16700], ex: [0, 0, 0], depCredit: 100 },
+        AR: { name: "Arkansas", b: same([[0, 2], [4600, 3.7]]), sd: [2470, 4940], ex: [29, 58, 29], exCredit: true,
+              note: "Top rate cut to 3.7% for 2026 (HB1001, retroactive to Jan 1). Arkansas uses special tables for lower incomes, so results below about $92,000 are approximate." },
+        CA: { name: "California",
+              b: { single: [[0, 1], [11079, 2], [26264, 4], [41452, 6], [57542, 8], [72724, 9.3], [371479, 10.3], [445771, 11.3], [742953, 12.3], [1000000, 13.3]],
+                   married: [[0, 1], [22158, 2], [52528, 4], [82904, 6], [115084, 8], [145448, 9.3], [742958, 10.3], [891542, 11.3], [1000000, 12.3], [1485906, 13.3]] },
+              sd: [5540, 11080], ex: [153, 306, 153], exCredit: true,
+              note: "California also withholds State Disability Insurance (SDI) from wages, which is not included here." },
+        CO: { name: "Colorado", b: flat(4.4), sd: [16100, 32200], ex: [0, 0, 0],
+              note: "Denver and a few other cities charge a small monthly occupational privilege tax, not included." },
+        CT: { name: "Connecticut",
+              b: { single: [[0, 2], [10000, 4.5], [50000, 5.5], [100000, 6], [200000, 6.5], [250000, 6.9], [500000, 6.99]],
+                   married: [[0, 2], [20000, 4.5], [100000, 5.5], [200000, 6], [400000, 6.5], [500000, 6.9], [1000000, 6.99]] },
+              sd: [0, 0], ex: [15000, 24000, 0], exPhase: { single: 30000, married: 48000 },
+              note: "Connecticut's personal tax credits and high-income recapture are not modeled; higher earners may owe slightly more." },
+        DE: { name: "Delaware", b: same([[2000, 2.2], [5000, 3.9], [10000, 4.8], [20000, 5.2], [25000, 5.55], [60000, 6.6]]),
+              sd: [3250, 6500], ex: [110, 220, 110], exCredit: true,
+              note: "Wilmington residents and workers also pay a 1.25% city wage tax, not included." },
+        FL: { name: "Florida", none: true },
+        GA: { name: "Georgia", b: flat(4.99), sd: [12000, 24000], ex: [0, 0, 4000],
+              note: "Rate cut to 4.99% for 2026 (HB 463, retroactive to Jan 1)." },
+        HI: { name: "Hawaii",
+              b: { single: [[0, 1.4], [9600, 3.2], [14400, 5.5], [19200, 6.4], [24000, 6.8], [36000, 7.2], [48000, 7.6], [125000, 7.9], [175000, 8.25], [225000, 9], [275000, 10], [325000, 11]],
+                   married: [[0, 1.4], [19200, 3.2], [28800, 5.5], [38400, 6.4], [48000, 6.8], [72000, 7.2], [96000, 7.6], [250000, 7.9], [350000, 8.25], [450000, 9], [550000, 10], [650000, 11]] },
+              sd: [4400, 8800], ex: [1144, 2288, 1144] },
+        ID: { name: "Idaho", b: { single: [[4811, 5.3]], married: [[9622, 5.3]] }, sd: [16100, 32200], ex: [0, 0, 0] },
+        IL: { name: "Illinois", b: flat(4.95), sd: [0, 0], ex: [2925, 5850, 2925] },
+        IN: { name: "Indiana", b: flat(2.95), sd: [0, 0], ex: [1000, 2000, 1000],
+              note: "Every Indiana county adds a local income tax (about 0.5%–3.4%), not included here." },
+        IA: { name: "Iowa", b: flat(3.8), sd: [16100, 32200], ex: [40, 80, 40], exCredit: true },
+        KS: { name: "Kansas", b: { single: [[0, 5.2], [23000, 5.58]], married: [[0, 5.2], [46000, 5.58]] },
+              sd: [3605, 8240], ex: [9160, 18320, 2320] },
+        KY: { name: "Kentucky", b: flat(3.5), sd: [3360, 3360], ex: [0, 0, 0],
+              note: "Rate cut to 3.5% for 2026. Many Kentucky cities and counties add an occupational license tax, not included." },
+        LA: { name: "Louisiana", b: flat(3), sd: [12875, 25750], ex: [0, 0, 0] },
+        ME: { name: "Maine", b: { single: [[0, 5.8], [27399, 6.75], [64849, 7.15]], married: [[0, 5.8], [54849, 6.75], [129749, 7.15]] },
+              sd: [8350, 16700], ex: [5300, 10600, 0], depCredit: 305 },
+        MD: { name: "Maryland",
+              b: { single: [[0, 2], [1000, 3], [2000, 4], [3000, 4.75], [100000, 5], [125000, 5.25], [150000, 5.5], [250000, 5.75], [500000, 6.25], [1000000, 6.5]],
+                   married: [[0, 2], [1000, 3], [2000, 4], [3000, 4.75], [150000, 5], [175000, 5.25], [225000, 5.5], [300000, 5.75], [600000, 6.25], [1200000, 6.5]] },
+              sd: [3350, 6700], ex: [3200, 6400, 3200],
+              note: "Maryland counties add a local income tax of about 2.25%–3.3% on top of this, not included." },
+        MA: { name: "Massachusetts", b: same([[0, 5], [1083150, 9]]), sd: [0, 0], ex: [4400, 8800, 1000],
+              note: "Massachusetts also withholds 0.46% for Paid Family and Medical Leave, not included." },
+        MI: { name: "Michigan", b: flat(4.25), sd: [0, 0], ex: [5900, 11800, 5900],
+              note: "Detroit and about two dozen other Michigan cities add a city income tax, not included." },
+        MN: { name: "Minnesota",
+              b: { single: [[0, 5.35], [33310, 6.8], [109430, 7.85], [203150, 9.85]], married: [[0, 5.35], [48700, 6.8], [193480, 7.85], [337930, 9.85]] },
+              sd: [15300, 30600], ex: [0, 0, 5300] },
+        MS: { name: "Mississippi", b: same([[10000, 4]]), sd: [2300, 4600], ex: [6000, 12000, 1500],
+              note: "Rate cut to 4% for 2026." },
+        MO: { name: "Missouri", b: same([[1348, 2], [2696, 2.5], [4044, 3], [5392, 3.5], [6740, 4], [8088, 4.5], [9436, 4.7]]),
+              sd: [16100, 32200], ex: [0, 0, 0],
+              note: "Kansas City and St. Louis add a 1% earnings tax, not included. Missouri's deduction for federal tax paid is not modeled." },
+        MT: { name: "Montana", b: { single: [[0, 4.7], [47500, 5.65]], married: [[0, 4.7], [95000, 5.65]] }, sd: [16100, 32200], ex: [0, 0, 0] },
+        NE: { name: "Nebraska", b: { single: [[0, 2.46], [4130, 3.51], [24760, 4.55]], married: [[0, 2.46], [8250, 3.51], [49530, 4.55]] },
+              sd: [8850, 17700], ex: [176, 352, 176], exCredit: true },
+        NV: { name: "Nevada", none: true },
+        NH: { name: "New Hampshire", none: true },
+        NJ: { name: "New Jersey",
+              b: { single: [[0, 1.4], [20000, 1.75], [35000, 3.5], [40000, 5.53], [75000, 6.37], [500000, 8.97], [1000000, 10.75]],
+                   married: [[0, 1.4], [20000, 1.75], [50000, 2.45], [70000, 3.5], [80000, 5.53], [150000, 6.37], [500000, 8.97], [1000000, 10.75]] },
+              sd: [0, 0], ex: [1000, 2000, 1500],
+              note: "New Jersey also withholds for state disability and family leave insurance, not included." },
+        NM: { name: "New Mexico",
+              b: { single: [[0, 1.5], [5500, 3.2], [16500, 4.3], [33500, 4.7], [66500, 4.9], [210000, 5.9]],
+                   married: [[0, 1.5], [8000, 3.2], [25000, 4.3], [50000, 4.7], [100000, 4.9], [315000, 5.9]] },
+              sd: [16100, 32200], ex: [0, 0, 4000], depSkipFirst: true },
+        NY: { name: "New York",
+              b: { single: [[0, 3.9], [8500, 4.4], [11700, 5.15], [13900, 5.4], [80650, 5.9], [215400, 6.85], [1077550, 9.65], [5000000, 10.3], [25000000, 10.9]],
+                   married: [[0, 3.9], [17150, 4.4], [23600, 5.15], [27900, 5.4], [161550, 5.9], [323200, 6.85], [2155350, 9.65], [5000000, 10.3], [25000000, 10.9]] },
+              sd: [8000, 16050], ex: [0, 0, 1000],
+              note: "New York City (3.078%–3.876%) and Yonkers residents pay an extra local income tax, not included. NY also withholds small SDI and Paid Family Leave amounts." },
+        NC: { name: "North Carolina", b: flat(3.99), sd: [12750, 25500], ex: [0, 0, 0], note: "Rate cut to 3.99% for 2026." },
+        ND: { name: "North Dakota", b: { single: [[48475, 1.95], [244825, 2.5]], married: [[80975, 1.95], [298075, 2.5]] }, sd: [16100, 32200], ex: [0, 0, 0] },
+        OH: { name: "Ohio", b: same([[26050, 2.75]]), sd: [0, 0], ex: [2400, 4800, 2400],
+              note: "Ohio moved to a flat 2.75% for 2026. Most Ohio cities and many school districts add a local income tax (often 1%–2.5%), not included." },
+        OK: { name: "Oklahoma", b: { single: [[3750, 2.5], [4900, 3.5], [7200, 4.5]], married: [[7500, 2.5], [9800, 3.5], [14400, 4.5]] },
+              sd: [6350, 12700], ex: [1000, 2000, 1000] },
+        OR: { name: "Oregon", b: { single: [[0, 4.75], [4550, 6.75], [11400, 8.75], [125000, 9.9]], married: [[0, 4.75], [9100, 6.75], [22800, 8.75], [250000, 9.9]] },
+              sd: [2910, 5820], ex: [256, 512, 256], exCredit: true, exCreditLimit: { single: 100000, married: 200000 },
+              note: "Oregon's deduction for federal tax paid and Portland-area local taxes are not modeled." },
+        PA: { name: "Pennsylvania", b: flat(3.07), sd: [0, 0], ex: [0, 0, 0], no401k: true,
+              note: "Pennsylvania does not let you deduct 401(k) contributions. Most PA municipalities add a local earned income tax (Philadelphia about 3.7%), not included." },
+        RI: { name: "Rhode Island", b: same([[0, 3.75], [82050, 4.75], [186450, 5.99]]), sd: [11200, 22400], ex: [5250, 10500, 5250],
+              note: "Rhode Island also withholds Temporary Disability Insurance, not included." },
+        SC: { name: "South Carolina", special: "SC",
+              note: "New 2026 system (H.4216, retroactive to Jan 1): 1.99% below $30,000 and 5.21% minus $966 above, after the new SC income adjusted deduction. The deduction's phase-out for higher incomes is not modeled." },
+        SD: { name: "South Dakota", none: true },
+        TN: { name: "Tennessee", none: true },
+        TX: { name: "Texas", none: true },
+        UT: { name: "Utah", special: "UT", rate: 4.45, depExemption: 2111,
+              note: "Rate cut to 4.45% for 2026 (SB 60, retroactive to Jan 1)." },
+        VT: { name: "Vermont",
+              b: { single: [[0, 3.35], [49400, 6.6], [119700, 7.6], [249700, 8.75]], married: [[0, 3.35], [82500, 6.6], [199450, 7.6], [304000, 8.75]] },
+              sd: [7650, 15300], ex: [5300, 10600, 5300] },
+        VA: { name: "Virginia", b: same([[0, 2], [3000, 3], [5000, 5], [17000, 5.75]]), sd: [8750, 17500], ex: [930, 1860, 930] },
+        WA: { name: "Washington", none: true,
+              note: "No income tax on wages. Washington does withhold 0.58% for WA Cares and a small Paid Family and Medical Leave premium, not included." },
+        WV: { name: "West Virginia", b: same([[0, 2.11], [10000, 2.81], [25000, 3.16], [40000, 4.22], [60000, 4.58]]),
+              sd: [0, 0], ex: [2000, 4000, 2000],
+              note: "Rates cut about 5% for 2026 (SB 392, retroactive to Jan 1); top rate 4.58%." },
+        WI: { name: "Wisconsin",
+              b: { single: [[0, 3.5], [15110, 4.4], [51950, 5.3], [332720, 7.65]], married: [[0, 3.5], [20150, 4.4], [69260, 5.3], [443630, 7.65]] },
+              sd: [13960, 25840], sdPhase: { single: [20119, 136453], married: [29039, 159690] }, ex: [700, 1400, 700] },
+        WY: { name: "Wyoming", none: true },
+        DC: { name: "District of Columbia", b: same([[0, 4], [10000, 6], [40000, 6.5], [60000, 8.5], [250000, 9.25], [500000, 9.75], [1000000, 10.75]]),
+              sd: [16100, 32200], ex: [0, 0, 0] }
+    };
+
+    root.TAX_DATA_2026 = { federal: federal, states: states, reviewed: "December 2, 2026" };
+})(window);
