@@ -267,7 +267,26 @@ h1, h2, h3, h4 {
 }
 
 .site-header .header-wrap {
-    background: rgba(255, 255, 255, 0.50);
+    background: rgba(255, 255, 255, 0.68);
+}
+
+/* Frosted fade behind the floating header: text scrolling under it
+   dissolves instead of showing sliced lines above the capsule. */
+.site-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: -18px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(234, 240, 251, 0.9) 0%, rgba(234, 240, 251, 0.55) 65%,
+        rgba(234, 240, 251, 0) 100%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
 }
 
 .logo {
@@ -1487,5 +1506,402 @@ main section {
     .mini-stat-card {
         -webkit-backdrop-filter: var(--glass-blur-sm);
         backdrop-filter: var(--glass-blur-sm);
+    }
+}
+
+/* =========================================================
+   Calculator-first pages (work hours): compact hero, tabs,
+   time card, data tables
+   ========================================================= */
+.hero-compact {
+    padding: 34px 0 30px;
+}
+
+.hero-head {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 24px;
+}
+
+.hero-head p {
+    margin: 0 auto;
+}
+
+.hero-compact .calculator-card {
+    scroll-margin-top: 110px;
+}
+
+/* Segmented control */
+.calc-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    margin: 0 auto 26px;
+    width: fit-content;
+    max-width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--glass-edge);
+    box-shadow: inset 0 2px 6px rgba(40, 55, 120, 0.10);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.calc-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.calc-tab {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.97rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.calc-tab:hover {
+    color: var(--text);
+}
+
+.calc-tab[aria-selected="true"] {
+    color: var(--primary);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--glass-highlight), 0 4px 14px rgba(40, 55, 120, 0.14);
+}
+
+.calc-panel[hidden] {
+    display: none;
+}
+
+.calc-panel .calculator-grid {
+    grid-template-columns: 1.4fr 1fr;
+}
+
+.calc-panel .calculator-result {
+    position: sticky;
+    top: 100px;
+}
+
+.form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.label-hint {
+    font-weight: 500;
+    color: var(--muted);
+}
+
+/* Time card */
+.timesheet {
+    display: grid;
+    gap: 8px;
+}
+
+.ts-head,
+.ts-row {
+    display: grid;
+    grid-template-columns: 46px 1fr 1fr 96px 62px;
+    gap: 8px;
+    align-items: center;
+}
+
+.ts-head {
+    padding: 0 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.ts-head .ts-hours-col,
+.ts-hours {
+    text-align: right;
+}
+
+.ts-row {
+    padding: 6px 10px 6px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    transition: background 0.2s ease;
+}
+
+.ts-row:focus-within {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.ts-row-warn {
+    background: rgba(255, 196, 120, 0.25);
+}
+
+.ts-day {
+    font-weight: 700;
+}
+
+.ts-cell {
+    display: block;
+    min-width: 0;
+}
+
+.ts-cell-label {
+    display: none;
+}
+
+.timesheet input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 2px 5px rgba(40, 55, 120, 0.09);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.timesheet input:focus {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(47, 107, 255, 0.55);
+    box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.16);
+}
+
+.ts-hours {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.calc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.small-button {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 0.92rem;
+}
+
+.result-note {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.detail-row-total {
+    background: rgba(47, 107, 255, 0.10);
+    border-color: rgba(47, 107, 255, 0.18);
+}
+
+.detail-row-total strong {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+/* Data tables */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(70, 83, 109, 0.12);
+}
+
+.data-table th {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.data-table td:nth-child(2),
+.data-table td:nth-child(4) {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Worked examples */
+.worked-examples {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.worked-example {
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--glass-highlight);
+}
+
+.worked-example h3 {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.worked-example p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.info-box .worked-examples + p {
+    margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+    .calc-panel .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-panel .calculator-result {
+        position: static;
+    }
+
+    .worked-examples {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-compact {
+        padding: 22px 0 20px;
+    }
+
+    .hero-head {
+        margin-bottom: 18px;
+    }
+
+    .hero-compact .calculator-card {
+        padding: 16px;
+    }
+
+    .calc-tabs {
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    .calc-tab {
+        flex: 1 0 auto;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+
+    .form-row-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .ts-head {
+        display: none;
+    }
+
+    .ts-row {
+        grid-template-columns: 1fr 1fr 80px;
+        grid-template-areas:
+            "day day hours"
+            "start end brk";
+        row-gap: 4px;
+        padding: 10px 12px 12px;
+    }
+
+    .ts-day { grid-area: day; }
+    .ts-hours { grid-area: hours; }
+    .ts-row label.ts-cell:nth-of-type(1) { grid-area: start; }
+    .ts-row label.ts-cell:nth-of-type(2) { grid-area: end; }
+    .ts-row label.ts-cell:nth-of-type(3) { grid-area: brk; }
+
+    .ts-cell-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 2px;
+    }
+
+    .calc-actions .small-button {
+        flex: 1 1 0;
+        width: auto;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 10px 8px;
+    }
+}
+
+/* Mobile: floating total while filling in the time card */
+.ts-sticky-total {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .ts-sticky-total {
+        position: sticky;
+        bottom: 12px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid var(--glass-edge);
+        box-shadow: var(--glass-highlight), var(--glass-shadow-lift);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    .ts-sticky-total span {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+    }
+
+    .ts-sticky-total strong {
+        font-size: 1.1rem;
+        color: var(--primary);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ts-sticky-total strong:last-child {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .tab-long {
+        display: none;
     }
 }

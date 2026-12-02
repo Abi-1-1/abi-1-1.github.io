@@ -3,21 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work Hours Calculator | Calculate Hours Worked and Estimated Pay</title>
-    <meta name="description" content="Use this free Work Hours Calculator to calculate hours worked and estimate pay. Enter hours per day, days worked, and hourly rate to see total work hours and earnings.">
-    <meta name="keywords" content="work hours calculator, hours worked calculator, calculate work hours, work time calculator, hours and pay calculator">
+    <title>Work Hours Calculator – Time Card with Breaks, Overtime &amp; Pay</title>
+    <meta name="description" content="Free work hours calculator. Enter start and end times, subtract breaks, and get total weekly hours, overtime, and pay instantly. Or find how many hours you need to earn a goal.">
     <meta name="author" content="Work Pay Calculator">
     <link rel="canonical" href="https://abi-1-1.github.io/work-hours-calculator.html">
 
-    <meta property="og:title" content="Work Hours Calculator | Calculate Hours Worked and Estimated Pay">
-    <meta property="og:description" content="Free online work hours calculator to estimate total hours worked and pay based on hours per day, days worked, and hourly rate.">
+    <meta property="og:title" content="Work Hours Calculator – Time Card with Breaks, Overtime &amp; Pay">
+    <meta property="og:description" content="Add up hours worked from start and end times, subtract breaks, see overtime and pay, or find how many hours you need to reach a money goal.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://abi-1-1.github.io/work-hours-calculator.html">
     <meta property="og:site_name" content="Work Pay Calculator">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Work Hours Calculator">
-    <meta name="twitter:description" content="Calculate hours worked and estimated pay with this free calculator.">
+    <meta name="twitter:title" content="Work Hours Calculator – Time Card, Overtime &amp; Pay">
+    <meta name="twitter:description" content="Total your weekly hours with breaks and overtime, or find how many hours you need to earn a goal.">
 
     <meta name="google-site-verification" content="kU5WNx88euEe9lSblEn7c-zo62_xEEezcfYsFqcPrnw" />
 
@@ -26,6 +25,74 @@
 
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="css/style.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Work Hours Calculator",
+        "url": "https://abi-1-1.github.io/work-hours-calculator.html",
+        "description": "Calculate hours worked from start and end times with unpaid breaks, weekly overtime and pay, or find how many hours you need to work to earn a target amount.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "Work Pay Calculator", "url": "https://abi-1-1.github.io/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://abi-1-1.github.io/" },
+            { "@type": "ListItem", "position": 2, "name": "Work Hours Calculator", "item": "https://abi-1-1.github.io/work-hours-calculator.html" }
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I calculate total hours worked?",
+                "acceptedAnswer": { "@type": "Answer", "text": "For each day, subtract the start time from the end time, then subtract any unpaid break. Add the daily results together to get your total for the week." }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I convert minutes to decimal hours?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Divide the minutes by 60. For example, 15 minutes is 0.25 hours, 30 minutes is 0.5 hours, and 45 minutes is 0.75 hours. So 7 hours 45 minutes equals 7.75 hours." }
+            },
+            {
+                "@type": "Question",
+                "name": "How many hours do I need to work to earn a certain amount?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Divide the amount you want to earn by your hourly pay. For example, $360 at $5 per hour takes 72 hours. If you work 8 hours a day, that is 9 days." }
+            },
+            {
+                "@type": "Question",
+                "name": "Does the calculator handle overnight shifts?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. If the end time is earlier than the start time, the calculator assumes the shift ended the next day. For example, 10:00 PM to 6:00 AM is 8 hours." }
+            },
+            {
+                "@type": "Question",
+                "name": "When does overtime start?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Under the federal Fair Labor Standards Act, non-exempt employees earn at least 1.5 times their regular rate for hours over 40 in a workweek. Some states, such as California, also require overtime for hours over 8 in a single day." }
+            },
+            {
+                "@type": "Question",
+                "name": "Should I include breaks in my hours?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Subtract unpaid breaks, such as a 30-minute lunch. Short paid breaks, usually 5 to 20 minutes, count as hours worked under federal rules, so leave them in." }
+            },
+            {
+                "@type": "Question",
+                "name": "Is my information saved or sent anywhere?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. All calculations run in your browser. Nothing you type is stored or sent to a server." }
+            }
+        ]
+    }
+    </script>
 </head>
 <body>
 
@@ -50,7 +117,7 @@
                     </div>
                 </div>
 
-                                <div class="dropdown">
+                <div class="dropdown">
                     <a href="#" class="dropdown-toggle">Guides ▾</a>
                     <div class="dropdown-menu">
                         <a href="how-to-compare-job-offers.html">How to Compare Job Offers</a>
@@ -64,107 +131,151 @@
     </header>
 
     <main>
-        <section class="hero hero-large">
+        <section class="hero hero-compact">
             <div class="container">
-                <div class="hero-box hero-grid">
-                    <div class="hero-text">
-                        <span class="hero-badge">Free Hours and Pay Tool</span>
-                        <h1>Work Hours Calculator</h1>
-                        <p>
-                            Calculate total hours worked and estimate earnings in seconds. This free Work Hours Calculator
-                            helps you measure hours based on hours per day, days worked, and hourly pay. It is useful for
-                            tracking work time, estimating pay, comparing schedules, and planning weekly income in the USA.
-                        </p>
+                <div class="hero-head">
+                    <span class="hero-badge">Free · Instant · No sign-up</span>
+                    <h1>Work Hours Calculator</h1>
+                    <p>
+                        Add up your hours from start and end times, subtract breaks, and see overtime and pay.
+                        Or find out how many hours you need to work to reach a money goal.
+                    </p>
+                </div>
 
-                        <div class="hero-actions">
-                            <a class="main-button" href="#calculator">Use the Calculator</a>
-                            <a class="secondary-button" href="weekly-pay-calculator.html">Check Weekly Pay</a>
-                        </div>
+                <div class="calculator-card" id="calculator">
+                    <div class="calc-tabs" role="tablist" aria-label="Calculator mode">
+                        <button class="calc-tab" role="tab" id="tab-timecard" aria-controls="panel-timecard" aria-selected="true" data-mode="timecard">Time Card</button>
+                        <button class="calc-tab" role="tab" id="tab-days" aria-controls="panel-days" aria-selected="false" data-mode="days">Hours × Days</button>
+                        <button class="calc-tab" role="tab" id="tab-goal" aria-controls="panel-goal" aria-selected="false" data-mode="goal"><span class="tab-long">Hours to </span>Earn $</button>
+                    </div>
 
-                        <div class="hero-points">
-                            <div class="hero-point">Calculate total hours worked</div>
-                            <div class="hero-point">Estimate pay from hours</div>
-                            <div class="hero-point">Useful for work tracking</div>
+                    <!-- ========== TIME CARD ========== -->
+                    <div class="calc-panel" role="tabpanel" id="panel-timecard" aria-labelledby="tab-timecard">
+                        <div class="calculator-grid">
+                            <div class="calculator-form">
+                                <div class="form-row-2">
+                                    <div class="form-group">
+                                        <label for="tcRate">Hourly pay <span class="label-hint">(optional)</span></label>
+                                        <input type="number" id="tcRate" inputmode="decimal" placeholder="e.g. 20" min="0" step="0.01">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="tcOvertime">Overtime</label>
+                                        <select id="tcOvertime">
+                                            <option value="1.5" selected>Over 40 h/week at 1.5×</option>
+                                            <option value="2">Over 40 h/week at 2×</option>
+                                            <option value="0">No overtime</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="timesheet" id="timesheet">
+                                    <div class="ts-head" aria-hidden="true">
+                                        <span>Day</span><span>Start</span><span>End</span><span>Break (min)</span><span class="ts-hours-col">Hours</span>
+                                    </div>
+                                    <!-- rows are generated by js/work-hours.js -->
+                                </div>
+
+                                <div class="calc-actions">
+                                    <button type="button" class="secondary-button small-button" id="tcFill">Fill Mon–Fri 9–5</button>
+                                    <button type="button" class="secondary-button small-button" id="tcClear">Clear all</button>
+                                </div>
+
+                                <a class="ts-sticky-total" href="#tcResults" aria-hidden="true" tabindex="-1">
+                                    <span>Total</span>
+                                    <strong id="tcStickyHours">0.00 h</strong>
+                                    <strong id="tcStickyPay"></strong>
+                                </a>
+                            </div>
+
+                            <div class="calculator-result" id="tcResults" aria-live="polite">
+                                <div class="result-box">
+                                    <div class="result-label">Total hours this week</div>
+                                    <div class="result-value" id="tcTotal">0.00 h</div>
+                                    <p id="tcTotalHm">0 h 0 min</p>
+                                </div>
+                                <div class="result-details">
+                                    <div class="detail-row"><span>Regular hours</span><strong id="tcRegular">0.00</strong></div>
+                                    <div class="detail-row"><span>Overtime hours</span><strong id="tcOt">0.00</strong></div>
+                                    <div class="detail-row"><span>Days worked</span><strong id="tcDays">0</strong></div>
+                                    <div class="detail-row"><span>Regular pay</span><strong id="tcRegPay">—</strong></div>
+                                    <div class="detail-row"><span>Overtime pay</span><strong id="tcOtPay">—</strong></div>
+                                    <div class="detail-row detail-row-total"><span>Total pay (before tax)</span><strong id="tcPay">—</strong></div>
+                                </div>
+                                <p class="result-note">Overnight shifts work too: if the end time is earlier than the start, we count it as the next day.</p>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="hero-side-card">
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">What it does</div>
-                            <div class="mini-stat-title">Track hours and earnings</div>
-                            <p>Estimate total work hours and pay using your daily schedule and hourly rate.</p>
-                        </div>
+                    <!-- ========== HOURS × DAYS ========== -->
+                    <div class="calc-panel" role="tabpanel" id="panel-days" aria-labelledby="tab-days" hidden>
+                        <div class="calculator-grid">
+                            <div class="calculator-form">
+                                <div class="form-group">
+                                    <label for="hoursPerDay">Hours per day</label>
+                                    <input type="number" id="hoursPerDay" inputmode="decimal" placeholder="e.g. 8" min="0" step="0.25" value="8">
+                                </div>
+                                <div class="form-group">
+                                    <label for="daysWorked">Days worked</label>
+                                    <input type="number" id="daysWorked" inputmode="numeric" placeholder="e.g. 5" min="0" step="1" value="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hourlyRate">Hourly pay <span class="label-hint">(optional)</span></label>
+                                    <input type="number" id="hourlyRate" inputmode="decimal" placeholder="e.g. 20" min="0" step="0.01">
+                                </div>
+                            </div>
 
-                        <div class="mini-stat-card">
-                            <div class="mini-stat-label">Helpful for</div>
-                            <div class="mini-stat-title">Work planning</div>
-                            <p>Compare work schedules, track time, and see how hours affect your earnings.</p>
+                            <div class="calculator-result" aria-live="polite">
+                                <div class="result-box">
+                                    <div class="result-label">Total hours worked</div>
+                                    <div class="result-value" id="dTotal">40.00 h</div>
+                                    <p id="dTotalHm">40 h 0 min</p>
+                                </div>
+                                <div class="result-details">
+                                    <div class="detail-row"><span>Hours per day</span><strong id="dPerDay">8.00</strong></div>
+                                    <div class="detail-row"><span>Days worked</span><strong id="dDays">5</strong></div>
+                                    <div class="detail-row detail-row-total"><span>Estimated pay (before tax)</span><strong id="dPay">—</strong></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-                <section class="container ad-section">
-            <ins class="adsbygoogle"
-                 style="display:block; border-radius:18px; overflow:hidden;"
-                 data-ad-client="ca-pub-4736461986844584"
-                 data-ad-slot="YOUR_AD_SLOT_ID"
-                 data-ad-format="auto"
-                 data-full-width-responsive="true"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-        </section>
-
-        <section class="calculator-section" id="calculator">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Calculate Work Hours and Pay</h2>
-                    <p>Enter hours worked per day, number of days worked, and hourly rate to estimate total hours and pay.</p>
-                </div>
-
-                <div class="calculator-card">
-                    <div class="calculator-grid">
-                        <div class="calculator-form">
-                            <div class="form-group">
-                                <label for="hoursPerDay">Hours per Day</label>
-                                <input type="number" id="hoursPerDay" placeholder="Enter hours per day" min="0" step="0.01">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="daysWorked">Days Worked</label>
-                                <input type="number" id="daysWorked" placeholder="Enter number of days worked" min="0" step="1">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="hourlyRate">Hourly Pay</label>
-                                <input type="number" id="hourlyRate" placeholder="Enter hourly pay" min="0" step="0.01">
-                            </div>
-
-                            <button class="main-button calc-button">Calculate Work Hours</button>
-                        </div>
-
-                        <div class="calculator-result">
-                            <div class="result-box">
-                                <div class="result-label">Total Hours Worked</div>
-                                <div class="result-value" id="totalHoursResult">0.00</div>
-                                <p id="workHoursDescription">
-                                    Your estimated total hours worked and pay will appear here.
-                                </p>
-                            </div>
-
-                            <div class="result-details">
-                                <div class="detail-row">
-                                    <span>Total Hours</span>
-                                    <strong id="totalHoursDisplay">0.00</strong>
+                    <!-- ========== HOURS TO EARN A GOAL ========== -->
+                    <div class="calc-panel" role="tabpanel" id="panel-goal" aria-labelledby="tab-goal" hidden>
+                        <div class="calculator-grid">
+                            <div class="calculator-form">
+                                <div class="form-group">
+                                    <label for="gGoal">How much do you want to earn? ($)</label>
+                                    <input type="number" id="gGoal" inputmode="decimal" placeholder="e.g. 360" min="0" step="0.01" value="360">
                                 </div>
-                                <div class="detail-row">
-                                    <span>Estimated Pay</span>
-                                    <strong id="totalPayDisplay">$0.00</strong>
+                                <div class="form-group">
+                                    <label for="gRate">Hourly pay ($)</label>
+                                    <input type="number" id="gRate" inputmode="decimal" placeholder="e.g. 15" min="0" step="0.01" value="15">
                                 </div>
-                                <div class="detail-row">
-                                    <span>Hourly Rate</span>
-                                    <strong id="hourlyRateDisplay">$0.00</strong>
+                                <div class="form-row-2">
+                                    <div class="form-group">
+                                        <label for="gPerDay">Hours per day</label>
+                                        <input type="number" id="gPerDay" inputmode="decimal" placeholder="e.g. 8" min="0" step="0.25" value="8">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="gWithheld">Taxes or savings <span class="label-hint">(%)</span></label>
+                                        <input type="number" id="gWithheld" inputmode="decimal" placeholder="e.g. 15" min="0" max="99" step="0.1" value="0">
+                                    </div>
                                 </div>
+                            </div>
+
+                            <div class="calculator-result" aria-live="polite">
+                                <div class="result-box">
+                                    <div class="result-label">Hours you need to work</div>
+                                    <div class="result-value" id="gHours">24.00 h</div>
+                                    <p id="gSummary">That is 3 days at 8 hours a day.</p>
+                                </div>
+                                <div class="result-details">
+                                    <div class="detail-row"><span>Days needed</span><strong id="gDays">3</strong></div>
+                                    <div class="detail-row"><span>You keep per hour</span><strong id="gNetRate">$15.00</strong></div>
+                                    <div class="detail-row"><span>You keep per day</span><strong id="gPerDayPay">$120.00</strong></div>
+                                    <div class="detail-row detail-row-total"><span>Gross pay you need to earn</span><strong id="gGross">$360.00</strong></div>
+                                </div>
+                                <p class="result-note">Days are rounded up, because a partly worked day is still a day at work.</p>
                             </div>
                         </div>
                     </div>
@@ -175,45 +286,17 @@
         <section class="info-section">
             <div class="container">
                 <div class="info-box">
-                    <h2>What Is a Work Hours Calculator?</h2>
+                    <h2>How to Calculate Hours Worked</h2>
                     <p>
-                        A Work Hours Calculator helps you estimate how many total hours you worked over a set number
-                        of days and how much you may have earned from those hours. It is useful for employees,
-                        freelancers, part-time workers, and anyone who wants a simple way to track time and income.
+                        To find the hours you worked in a day, subtract your start time from your end time, then take
+                        away any unpaid break. If you clock in at 8:30 AM, clock out at 5:00 PM, and take a 30-minute
+                        unpaid lunch, you worked 8 hours and 30 minutes minus 30 minutes, which is exactly 8 hours.
                     </p>
                     <p>
-                        If you know how many hours you work each day, how many days you worked, and your hourly pay,
-                        you can quickly estimate both total hours and total earnings with a simple formula.
+                        Repeat this for every day, then add the days together for your weekly total. Payroll uses
+                        decimal hours, so 7 hours 45 minutes is written as 7.75 hours. The Time Card tab above does
+                        all of this for you, including shifts that run past midnight.
                     </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="info-section alt-section">
-            <div class="container">
-                <div class="section-heading">
-                    <h2>How to Use This Work Hours Calculator</h2>
-                    <p>Use the calculator in three simple steps.</p>
-                </div>
-
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <h3>Enter hours per day</h3>
-                        <p>Type the average number of hours you work each day.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <h3>Enter days worked</h3>
-                        <p>Add the number of days you worked during the period you want to calculate.</p>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">3</div>
-                        <h3>View total hours and pay</h3>
-                        <p>See your estimated total work hours and the pay based on your hourly rate.</p>
-                    </div>
                 </div>
             </div>
         </section>
@@ -221,13 +304,43 @@
         <section class="formula-section">
             <div class="container">
                 <div class="section-heading">
-                    <h2>Work Hours Formula</h2>
-                    <p>This calculator uses simple work time and pay formulas.</p>
+                    <h2>Work Hours Formulas</h2>
+                    <p>These are the exact formulas the calculator uses.</p>
                 </div>
 
                 <div class="formula-card">
-                    <div class="formula-line">Total Hours Worked = Hours per Day × Days Worked</div>
-                    <div class="formula-line">Estimated Pay = Total Hours Worked × Hourly Pay</div>
+                    <div class="formula-line">Daily hours = End time − Start time − Unpaid break</div>
+                    <div class="formula-line">Weekly hours = Sum of daily hours</div>
+                    <div class="formula-line">Overtime hours = Weekly hours − 40 (if above 40)</div>
+                    <div class="formula-line">Pay = Regular hours × Rate + Overtime hours × Rate × 1.5</div>
+                    <div class="formula-line">Hours needed = Goal ÷ (Rate × (1 − Taxes or savings %))</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Minutes to Decimal Hours Chart</h2>
+                    <p>Divide minutes by 60 to get decimal hours. Use this chart for quick time card conversions.</p>
+                </div>
+
+                <div class="info-box">
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Minutes</th><th>Decimal hours</th><th>Minutes</th><th>Decimal hours</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>5 min</td><td>0.08</td><td>35 min</td><td>0.58</td></tr>
+                                <tr><td>10 min</td><td>0.17</td><td>40 min</td><td>0.67</td></tr>
+                                <tr><td>15 min</td><td>0.25</td><td>45 min</td><td>0.75</td></tr>
+                                <tr><td>20 min</td><td>0.33</td><td>50 min</td><td>0.83</td></tr>
+                                <tr><td>25 min</td><td>0.42</td><td>55 min</td><td>0.92</td></tr>
+                                <tr><td>30 min</td><td>0.50</td><td>60 min</td><td>1.00</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </section>
@@ -236,67 +349,69 @@
             <div class="container">
                 <div class="section-heading">
                     <h2>Examples of Work Hours and Pay</h2>
-                    <p>Here are a few simple examples of how hours and pay can be estimated.</p>
+                    <p>Three common situations, worked out step by step.</p>
                 </div>
 
                 <div class="examples-grid">
                     <div class="example-card">
-                        <h3>Full-Time Example</h3>
-                        <p><strong>Hours per day:</strong> 8</p>
-                        <p><strong>Days worked:</strong> 5</p>
-                        <p><strong>Total hours:</strong> 40</p>
-                        <p><strong>Hourly pay:</strong> $20</p>
-                        <p><strong>Estimated pay:</strong> $800</p>
+                        <h3>Standard week with lunch</h3>
+                        <p><strong>Shift:</strong> 8:30 AM – 5:00 PM, Mon–Fri</p>
+                        <p><strong>Unpaid lunch:</strong> 30 min</p>
+                        <p><strong>Daily hours:</strong> 8.5 − 0.5 = 8</p>
+                        <p><strong>Weekly hours:</strong> 8 × 5 = 40</p>
+                        <p><strong>Pay at $20/h:</strong> $800</p>
                     </div>
 
                     <div class="example-card">
-                        <h3>Part-Time Example</h3>
-                        <p><strong>Hours per day:</strong> 5</p>
-                        <p><strong>Days worked:</strong> 4</p>
-                        <p><strong>Total hours:</strong> 20</p>
-                        <p><strong>Hourly pay:</strong> $18</p>
-                        <p><strong>Estimated pay:</strong> $360</p>
+                        <h3>Week with overtime</h3>
+                        <p><strong>Weekly hours:</strong> 45</p>
+                        <p><strong>Regular:</strong> 40 × $18 = $720</p>
+                        <p><strong>Overtime rate:</strong> $18 × 1.5 = $27</p>
+                        <p><strong>Overtime:</strong> 5 × $27 = $135</p>
+                        <p><strong>Total pay:</strong> $855</p>
                     </div>
 
                     <div class="example-card">
-                        <h3>Freelance Example</h3>
-                        <p><strong>Hours per day:</strong> 6.5</p>
-                        <p><strong>Days worked:</strong> 6</p>
-                        <p><strong>Total hours:</strong> 39</p>
-                        <p><strong>Hourly pay:</strong> $25</p>
-                        <p><strong>Estimated pay:</strong> $975</p>
+                        <h3>Night shift</h3>
+                        <p><strong>Shift:</strong> 10:00 PM – 6:30 AM</p>
+                        <p><strong>Unpaid break:</strong> 30 min</p>
+                        <p><strong>Time on shift:</strong> 8.5 hours</p>
+                        <p><strong>Hours worked:</strong> 8.5 − 0.5 = 8</p>
+                        <p><strong>Four nights:</strong> 32 hours</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="use-cases-section">
+        <section class="info-section">
             <div class="container">
-                <div class="section-heading">
-                    <h2>Why Use a Work Hours Calculator?</h2>
-                    <p>This tool helps answer common questions about work time and earnings.</p>
-                </div>
+                <div class="info-box">
+                    <h2>How Many Hours Do I Need to Work? Word Problems Solved</h2>
+                    <p>
+                        Many math and budgeting questions ask how long it takes to earn a certain amount. The rule is
+                        simple: <strong>hours needed = amount ÷ hourly pay</strong>. If you also know how many hours
+                        are worked each day, divide again to get days, and round up.
+                    </p>
 
-                <div class="use-cases-grid">
-                    <div class="use-case-card">
-                        <h3>Track work time</h3>
-                        <p>Quickly estimate total hours worked over a few days or a full week.</p>
+                    <div class="worked-examples">
+                        <div class="worked-example">
+                            <h3>Earning $360 at $5 an hour, 8 hours a day</h3>
+                            <p>$360 ÷ $5 = <strong>72 hours</strong>. 72 ÷ 8 = <strong>9 days</strong>.</p>
+                        </div>
+                        <div class="worked-example">
+                            <h3>Earning $400 at $8.25 an hour</h3>
+                            <p>$400 ÷ $8.25 = 48.48 hours. Round up to <strong>49 hours</strong>, because 48 hours only pays $396.</p>
+                        </div>
+                        <div class="worked-example">
+                            <h3>Saving 15% of a weekend job's pay</h3>
+                            <p>A 4-hour Saturday shift plus a 6-hour Sunday shift at $9.50 an hour: 10 × $9.50 = $95.
+                            Setting aside 15%: $95 × 0.15 = <strong>$14.25 saved each week</strong>.</p>
+                        </div>
                     </div>
-
-                    <div class="use-case-card">
-                        <h3>Estimate income</h3>
-                        <p>See how your work schedule may affect total pay based on your hourly rate.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Compare schedules</h3>
-                        <p>Check how different daily hours or workdays change total hours and earnings.</p>
-                    </div>
-
-                    <div class="use-case-card">
-                        <h3>Plan your week</h3>
-                        <p>Use work hour estimates for weekly income planning, budgeting, and productivity tracking.</p>
-                    </div>
+                    <p>
+                        Use the <strong>Hours to Earn $</strong> tab to solve these instantly. The taxes or savings
+                        field handles questions where part of each paycheck is held back.
+                    </p>
                 </div>
             </div>
         </section>
@@ -308,44 +423,37 @@
                 <div class="faq-list">
                     <div class="faq-item">
                         <h3>How do I calculate total hours worked?</h3>
-                        <p>
-                            Multiply the number of hours worked per day by the number of days worked.
-                        </p>
+                        <p>For each day, subtract the start time from the end time, then subtract any unpaid break. Add the daily results together to get your total for the week.</p>
                     </div>
 
                     <div class="faq-item">
-                        <h3>Can this calculator estimate pay too?</h3>
-                        <p>
-                            Yes. If you enter your hourly pay, the calculator can estimate total earnings from your work hours.
-                        </p>
+                        <h3>How do I convert minutes to decimal hours?</h3>
+                        <p>Divide the minutes by 60. For example, 15 minutes is 0.25 hours, 30 minutes is 0.5 hours, and 45 minutes is 0.75 hours. So 7 hours 45 minutes equals 7.75 hours.</p>
                     </div>
 
                     <div class="faq-item">
-                        <h3>Can I use decimals for work hours?</h3>
-                        <p>
-                            Yes. You can enter values like 7.5 or 6.25 hours per day for more accurate estimates.
-                        </p>
+                        <h3>How many hours do I need to work to earn a certain amount?</h3>
+                        <p>Divide the amount you want to earn by your hourly pay. For example, $360 at $5 per hour takes 72 hours. If you work 8 hours a day, that is 9 days.</p>
                     </div>
 
                     <div class="faq-item">
-                        <h3>Is this useful for part-time work?</h3>
-                        <p>
-                            Yes. It works for part-time, full-time, freelance, and short-term work schedules.
-                        </p>
+                        <h3>Does the calculator handle overnight shifts?</h3>
+                        <p>Yes. If the end time is earlier than the start time, the calculator assumes the shift ended the next day. For example, 10:00 PM to 6:00 AM is 8 hours.</p>
                     </div>
 
                     <div class="faq-item">
-                        <h3>Does this include breaks?</h3>
-                        <p>
-                            Only if you include break time in your entered hours. For more accurate results, enter actual paid work hours.
-                        </p>
+                        <h3>When does overtime start?</h3>
+                        <p>Under the federal Fair Labor Standards Act, non-exempt employees earn at least 1.5 times their regular rate for hours over 40 in a workweek. Some states, such as California, also require overtime for hours over 8 in a single day.</p>
                     </div>
 
                     <div class="faq-item">
-                        <h3>Can I use this for weekly planning?</h3>
-                        <p>
-                            Yes. It is useful for planning weekly schedules, total hours, and estimated earnings.
-                        </p>
+                        <h3>Should I include breaks in my hours?</h3>
+                        <p>Subtract unpaid breaks, such as a 30-minute lunch. Short paid breaks, usually 5 to 20 minutes, count as hours worked under federal rules, so leave them in.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3>Is my information saved or sent anywhere?</h3>
+                        <p>No. All calculations run in your browser. Nothing you type is stored or sent to a server.</p>
                     </div>
                 </div>
             </div>
@@ -355,32 +463,44 @@
             <div class="container">
                 <div class="section-heading">
                     <h2>Related Calculators</h2>
-                    <p>Use these tools to estimate income, paycheck, and budget details more clearly.</p>
+                    <p>Turn your hours into weekly, yearly, and take-home pay.</p>
                 </div>
 
                 <div class="cards cards-better">
+                    <a class="card card-link" href="overtime-calculator.html">
+                        <span class="card-tag">Overtime</span>
+                        <h3>Overtime Pay Calculator</h3>
+                        <p>Estimate extra income from overtime hours and different multipliers.</p>
+                    </a>
+
                     <a class="card card-link" href="weekly-pay-calculator.html">
                         <span class="card-tag">Paycheck</span>
                         <h3>Weekly Pay Calculator</h3>
-                        <p>Estimate weekly earnings before tax and after tax.</p>
+                        <p>Estimate weekly earnings before and after tax.</p>
                     </a>
 
                     <a class="card card-link" href="hourly-to-salary.html">
                         <span class="card-tag">Convert</span>
                         <h3>Hourly to Salary Calculator</h3>
-                        <p>Convert hourly pay into weekly, monthly, and annual income estimates.</p>
+                        <p>Convert hourly pay into weekly, monthly, and annual income.</p>
                     </a>
 
-                    <a class="card card-link" href="overtime-calculator.html">
-                        <span class="card-tag">Overtime</span>
-                        <h3>Overtime Pay Calculator</h3>
-                        <p>Estimate extra income earned from overtime hours and different multipliers.</p>
+                    <a class="card card-link" href="take-home-pay-calculator.html">
+                        <span class="card-tag">Net Pay</span>
+                        <h3>Take-Home Pay Calculator</h3>
+                        <p>Estimate what you keep after taxes.</p>
                     </a>
 
                     <a class="card card-link" href="budget-calculator.html">
                         <span class="card-tag">Budget</span>
                         <h3>Budget Calculator</h3>
-                        <p>Plan expenses and savings using your estimated work income.</p>
+                        <p>Plan expenses and savings using your work income.</p>
+                    </a>
+
+                    <a class="card card-link" href="salary-to-hourly.html">
+                        <span class="card-tag">Convert</span>
+                        <h3>Salary to Hourly Calculator</h3>
+                        <p>See what your annual salary works out to per hour.</p>
                     </a>
                 </div>
             </div>
@@ -427,6 +547,6 @@
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <script src="js/work-hours.js"></script>
 </body>
 </html>
